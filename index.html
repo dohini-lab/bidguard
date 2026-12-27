@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BidGuard (비즈가드) — 제안서 쓰기 전에, 실격·감점부터 0건으로</title>
-<meta name="description" content="공공 RFP의 요구사항·위험 조건·배점 오기를 원문 쪽수 근거와 함께 1차 검수하는 내부 검토 보조 도구. 공개 RFP 1차 샘플(H대 · 29쪽) 검수 결과를 그대로 공개합니다.">
+<title>BidGuard (비즈가드) — 제안서 탈락방지 X-ray</title>
+<meta name="description" content="BidGuard (비즈가드) — 제안서 탈락방지 X-ray. 공공 RFP의 요구사항·위험 조건·배점 오기를 원문 쪽수 근거와 함께 1차 검수하는 내부 검토 보조 도구. 공개 RFP 1차 샘플(H대 · 29쪽) 검수 결과를 그대로 공개합니다.">
 <meta name="theme-color" content="#0F172A">
-<meta property="og:title" content="BidGuard (비즈가드) — 제안서 쓰기 전에, 실격·감점부터 0건으로">
-<meta property="og:description" content="공공 RFP의 요구사항·위험 조건·배점 오기를 원문 쪽수 근거와 함께 1차 검수하는 내부 검토 보조 도구.">
+<meta property="og:title" content="BidGuard (비즈가드) — 제안서 탈락방지 X-ray">
+<meta property="og:description" content="BidGuard (비즈가드) — 제안서 탈락방지 X-ray. 공공 RFP의 요구사항·위험 조건·배점 오기를 원문 쪽수 근거와 함께 1차 검수하는 내부 검토 보조 도구.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dohini-lab.github.io/bidguard/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 4.5 7v8.2c0 6.6 4.6 11.6 11.5 14.3 6.9-2.7 11.5-7.7 11.5-14.3V7L16 2.5Z' fill='%230F172A'/%3E%3Cpath d='M10.6 16.1l3.6 3.6 7.2-7.4' stroke='%2310B981' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
@@ -81,6 +81,10 @@ section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 16px);}
   background-size:48px 48px; opacity:.75;
   -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.75), transparent 78%); mask-image:linear-gradient(180deg, rgba(0,0,0,.75), transparent 78%);}
 .hero-grid{position:relative; display:grid; grid-template-columns:1.12fr .88fr; gap:56px; align-items:center;}
+.hero-badges{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px;}
+.xray-badge{display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:800; letter-spacing:-.015em; color:#fff; background:var(--ink); border:1px solid var(--ink); padding:8px 15px 8px 13px; border-radius:999px; line-height:1.3; white-space:nowrap; box-shadow:0 10px 24px -14px rgba(15,23,42,.7);}
+.xray-badge svg{width:16px; height:16px; color:var(--em); flex:none;}
+.xray-badge .xr{color:#34D399;}
 .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--em-ink); background:var(--em-soft); border:1px solid var(--em-line); padding:6px 13px; border-radius:999px; line-height:1.35;}
 .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--em); box-shadow:0 0 0 3px rgba(16,185,129,.22); flex:none;}
 .hero h1{font-size:clamp(2.25rem, 4.3vw, 3.65rem); line-height:1.17; letter-spacing:-.04em; font-weight:800; margin:22px 0 20px; color:var(--ink);}
@@ -455,6 +459,7 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
   .container{padding:0 18px;}
   .cta-copy{padding-top:0;}
   .hero h1{letter-spacing:-.045em;}
+  .xray-badge{font-size:14px; padding:7px 13px 7px 11px;}
   .lede{font-size:1.02rem;}
   .hero-actions .btn{flex:1 1 100%;}
   .principles{grid-template-columns:1fr;}
@@ -511,7 +516,10 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span>공개 RFP 1차 샘플 검수 완료 — H대 · 29쪽</span>
+        <div class="hero-badges">
+          <span class="xray-badge"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13"/><path d="M5 10h10"/></svg>제안서 탈락방지 <span class="xr">X-ray</span></span>
+          <span class="eyebrow"><span class="dot"></span>공개 RFP 1차 샘플 검수 완료 — H대 · 29쪽</span>
+        </div>
         <h1 id="hero-title">제안서 쓰기 전에,<br><span class="hl">실격·감점</span>부터 <span class="em">0건</span>으로.</h1>
         <p class="lede">공공 RFP의 요구사항·위험 조건·배점 오기를 <strong>원문 쪽수 근거</strong>와 함께 1차 검수하는 내부 검토 보조 도구입니다.</p>
         <div class="hero-actions">
