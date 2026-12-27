@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BidGuard (비즈가드) — 제안서 쓰기 전에, 실격·감점부터 0건으로</title>
+<meta name="description" content="공공 RFP의 요구사항·위험 조건·배점 오기를 원문 쪽수 근거와 함께 1차 검수하는 내부 검토 보조 도구. 공개 RFP 1차 샘플(H대 · 29쪽) 검수 결과를 그대로 공개합니다.">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:title" content="BidGuard (비즈가드) — 제안서 쓰기 전에, 실격·감점부터 0건으로">
+<meta property="og:description" content="공공 RFP의 요구사항·위험 조건·배점 오기를 원문 쪽수 근거와 함께 1차 검수하는 내부 검토 보조 도구.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dohini-lab.github.io/bidguard/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 4.5 7v8.2c0 6.6 4.6 11.6 11.5 14.3 6.9-2.7 11.5-7.7 11.5-14.3V7L16 2.5Z' fill='%230F172A'/%3E%3Cpath d='M10.6 16.1l3.6 3.6 7.2-7.4' stroke='%2310B981' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F8FAFC; --bg-mute:#F1F5F9;
+  --ink:#0F172A; --ink-2:#334155; --body:#475569; --muted:#64748B; --faint:#94A3B8;
+  --line:#E2E8F0; --line-2:#EEF2F7;
+  --em:#10B981; --em-d:#059669; --em-soft:#ECFDF5; --em-line:#A7F3D0; --em-ink:#065F46;
+  --red:#DC2626; --red-soft:#FEF2F2; --red-line:#FECACA; --red-ink:#991B1B;
+  --amber:#B45309; --amber-soft:#FFFBEB; --amber-line:#FDE68A; --amber-ink:#92400E;
+  --violet:#6D28D9; --violet-soft:#F5F3FF; --violet-line:#DDD6FE; --violet-ink:#5B21B6;
+  --blue:#1D4ED8; --blue-soft:#EFF6FF; --blue-line:#BFDBFE; --blue-ink:#1E40AF;
+  --teal:#0F766E; --teal-soft:#F0FDFA; --teal-line:#99F6E4; --teal-ink:#115E59;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 1px 1px rgba(15,23,42,.02);
+  --shadow-md:0 10px 30px -16px rgba(15,23,42,.22), 0 2px 8px -4px rgba(15,23,42,.08);
+  --maxw:1120px; --nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%;}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif; font-size:16px; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;}
+h1,h2,h3,h4,p,ul,ol{margin:0;}
+ul,ol{padding:0; list-style:none;}
+a{color:inherit;}
+button{font-family:inherit;}
+img,svg{display:block;}
+section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 16px);}
+.container{width:100%; max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+.skip{position:absolute; left:-999px; top:8px; background:var(--ink); color:#fff; padding:8px 14px; border-radius:8px; z-index:100;}
+.skip:focus{left:12px;}
+
+/* ---------- Header ---------- */
+.site-header{position:fixed; top:0; left:0; right:0; z-index:60; background:rgba(255,255,255,.88); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--line);}
+.nav-wrap{height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:16px; position:relative;}
+.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:800; font-size:18.5px; letter-spacing:-.02em; line-height:1;}
+.brand svg{width:28px; height:28px; flex:none;}
+.brand-ko{font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.02em; padding-left:10px; margin-left:2px; border-left:1px solid var(--line); line-height:1.2;}
+.nav{display:flex; align-items:center; gap:2px;}
+.nav a{text-decoration:none; font-size:14.5px; font-weight:600; color:var(--body); padding:9px 14px; border-radius:8px; transition:color .15s, background .15s; white-space:nowrap;}
+.nav a:hover{color:var(--ink); background:var(--bg-mute);}
+.nav a.active{color:var(--ink);}
+.nav a.nav-cta{background:var(--ink); color:#fff; margin-left:8px; padding:9px 16px;}
+.nav a.nav-cta:hover{background:#1E293B; color:#fff;}
+.nav-toggle{display:none; appearance:none; border:1px solid var(--line); background:#fff; border-radius:9px; width:42px; height:42px; align-items:center; justify-content:center; cursor:pointer; color:var(--ink);}
+.nav-toggle svg{width:20px; height:20px;}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:10px; font-size:15.5px; font-weight:600; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .15s, background .15s, border-color .15s, box-shadow .15s; white-space:nowrap; line-height:1;}
+.btn svg{width:16px; height:16px; flex:none;}
+.btn-primary{background:var(--ink); color:#fff; box-shadow:0 8px 20px -10px rgba(15,23,42,.5);}
+.btn-primary:hover{background:#1E293B; transform:translateY(-1px);}
+.btn-ghost{background:#fff; color:var(--ink); border-color:var(--line);}
+.btn-ghost:hover{border-color:#CBD5E1; background:var(--bg-soft);}
+.btn-em{background:var(--em); color:#052E22;}
+.btn-em:hover{background:#34D399; transform:translateY(-1px);}
+.btn-outline-light{background:rgba(255,255,255,.04); color:#E2E8F0; border-color:rgba(226,232,240,.32);}
+.btn-outline-light:hover{background:rgba(255,255,255,.1); border-color:rgba(226,232,240,.55);}
+.btn.copied{background:#065F46 !important; color:#ECFDF5 !important; border-color:#065F46 !important;}
+
+/* ---------- Hero ---------- */
+.hero{position:relative; padding:calc(var(--nav-h) + 76px) 0 76px; background:
+  radial-gradient(900px 420px at 86% -12%, rgba(16,185,129,.11), transparent 62%),
+  radial-gradient(700px 380px at -5% 0%, rgba(15,23,42,.05), transparent 60%),
+  linear-gradient(180deg,#fff 0%, var(--bg-soft) 100%);
+  border-bottom:1px solid var(--line); overflow:hidden;}
+.hero::before{content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+  background-size:48px 48px; opacity:.75;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.75), transparent 78%); mask-image:linear-gradient(180deg, rgba(0,0,0,.75), transparent 78%);}
+.hero-grid{position:relative; display:grid; grid-template-columns:1.12fr .88fr; gap:56px; align-items:center;}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--em-ink); background:var(--em-soft); border:1px solid var(--em-line); padding:6px 13px; border-radius:999px; line-height:1.35;}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--em); box-shadow:0 0 0 3px rgba(16,185,129,.22); flex:none;}
+.hero h1{font-size:clamp(2.25rem, 4.3vw, 3.65rem); line-height:1.17; letter-spacing:-.04em; font-weight:800; margin:22px 0 20px; color:var(--ink);}
+.hero h1 .hl{background:linear-gradient(transparent 64%, rgba(16,185,129,.24) 64%); padding:0 2px;}
+.hero h1 .em{color:var(--em-d);}
+.lede{font-size:1.12rem; line-height:1.72; color:var(--body); max-width:560px;}
+.lede strong{color:var(--ink); font-weight:700;}
+.hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px;}
+.hero-note{display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:18px; font-size:13px; color:var(--muted);}
+.hero-note span{display:inline-flex; align-items:center; gap:14px;}
+.hero-note span + span::before{content:"·"; color:var(--faint); margin-right:0;}
+
+.hero-panel{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-md); padding:22px 22px 18px; position:relative; overflow:hidden;}
+.hero-panel::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, var(--ink), var(--em));}
+.panel-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--line-2); font-size:13px; font-weight:600; color:var(--muted);}
+.panel-tag{font-size:11.5px; font-weight:600; color:var(--ink-2); background:var(--bg-mute); padding:3px 9px; border-radius:6px; white-space:nowrap;}
+.panel-list li{display:grid; grid-template-columns:1fr auto; column-gap:12px; row-gap:2px; padding:14px 0; border-bottom:1px solid var(--line-2); align-items:baseline;}
+.panel-list li:last-child{border-bottom:0; padding-bottom:6px;}
+.panel-list .pl{font-size:14.5px; font-weight:600; color:var(--ink); display:inline-flex; align-items:center; gap:8px;}
+.panel-list .pl i{width:7px; height:7px; border-radius:50%; background:var(--em); flex:none;}
+.panel-list .pl i.warn{background:var(--amber);}
+.panel-list .val{font-size:15px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.panel-list .sub{grid-column:1 / -1; font-size:12.5px; color:var(--muted); line-height:1.5;}
+.panel-foot{margin-top:2px; padding-top:12px; border-top:1px solid var(--line-2); font-size:12.5px; color:var(--muted); display:flex; align-items:center; gap:8px;}
+.panel-foot svg{width:14px; height:14px; color:var(--em-d); flex:none;}
+
+/* ---------- Sections ---------- */
+.section{padding:92px 0;}
+.section.soft{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.sec-num{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--em-d); text-transform:uppercase;}
+.sec-num::before{content:""; width:22px; height:1.5px; background:var(--em); border-radius:2px;}
+.sec-head{max-width:760px; margin-bottom:34px;}
+.sec-head h2{font-size:clamp(1.65rem, 2.9vw, 2.3rem); letter-spacing:-.035em; line-height:1.28; font-weight:800; margin:12px 0 14px;}
+.sec-head p{color:var(--body); font-size:1.02rem; line-height:1.72;}
+.sec-head p strong{color:var(--ink); font-weight:700;}
+.meta-line{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:14px; font-size:12.5px; color:var(--muted);}
+.meta-line span{display:inline-flex; align-items:center; gap:14px;}
+.meta-line span + span::before{content:"·"; color:var(--faint);}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex; gap:2px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; margin-bottom:22px;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{appearance:none; background:none; border:0; border-bottom:2px solid transparent; padding:12px 15px; margin-bottom:-1px; font-size:15px; font-weight:600; color:var(--muted); cursor:pointer; white-space:nowrap; display:inline-flex; gap:8px; align-items:center; border-radius:8px 8px 0 0; transition:color .15s, background .15s; line-height:1.4;}
+.tab:hover{color:var(--ink); background:var(--bg-soft);}
+.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--em);}
+.tab .cnt{font-size:11.5px; font-weight:700; color:var(--muted); background:var(--bg-mute); padding:2px 8px; border-radius:999px; font-variant-numeric:tabular-nums;}
+.tab[aria-selected="true"] .cnt{background:var(--em-soft); color:var(--em-ink);}
+.tab:focus-visible, .chip:focus-visible, .btn:focus-visible, .nav a:focus-visible, .nav-toggle:focus-visible{outline:2px solid var(--em); outline-offset:2px;}
+.tabpanel[hidden]{display:none;}
+
+/* ---------- Toolbar ---------- */
+.req-tools{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:12px;}
+.chips{display:flex; flex-wrap:wrap; gap:8px;}
+.chip{appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-2); border-radius:999px; padding:7px 13px; font-size:13px; font-weight:600; cursor:pointer; display:inline-flex; gap:6px; align-items:center; transition:all .15s; line-height:1.3;}
+.chip .n{font-size:11.5px; color:var(--faint); font-weight:700; font-variant-numeric:tabular-nums;}
+.chip:hover{border-color:#CBD5E1; background:var(--bg-soft);}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff;}
+.chip[aria-pressed="true"] .n{color:#94A3B8;}
+.search{position:relative; flex:1 1 240px; max-width:320px; min-width:200px;}
+.search svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--faint); pointer-events:none;}
+.search input{width:100%; height:40px; padding:0 12px 0 36px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:14px; color:var(--ink); background:#fff; outline:none; transition:border-color .15s, box-shadow .15s;}
+.search input::placeholder{color:var(--faint);}
+.search input:focus{border-color:var(--em); box-shadow:0 0 0 3px rgba(16,185,129,.16);}
+.req-count{font-size:13px; color:var(--muted); margin-bottom:10px;}
+.req-count b{color:var(--ink); font-variant-numeric:tabular-nums;}
+
+/* ---------- Tables ---------- */
+.table-card{border:1px solid var(--line); border-radius:var(--radius); background:#fff; box-shadow:var(--shadow); overflow:hidden;}
+.table-scroll{overflow-x:auto;}
+table.req{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.58; min-width:1000px;}
+.req thead th{background:var(--bg-soft); text-align:left; font-size:11.5px; letter-spacing:.02em; color:var(--muted); font-weight:700; padding:12px 14px; border-bottom:1px solid var(--line); white-space:nowrap;}
+.req tbody td{padding:14px; border-bottom:1px solid var(--line-2); vertical-align:top; color:var(--ink-2);}
+.req tbody tr:last-child td{border-bottom:0;}
+.req tbody tr:hover td{background:#FAFCFE;}
+.id-wrap{display:flex; flex-direction:column; gap:6px; align-items:flex-start;}
+.id-pill{display:inline-flex; align-items:center; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; background:var(--ink); color:#fff; white-space:nowrap; letter-spacing:.01em; line-height:1.35;}
+.cat-tag{font-size:11px; font-weight:600; color:var(--muted); letter-spacing:.01em;}
+.col-page{white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; font-size:12.5px;}
+.core{color:var(--ink-2); min-width:280px;}
+.out{font-size:12.5px; color:var(--ink-2); min-width:120px;}
+.none{color:var(--faint);}
+.flag-yes{display:inline-flex; align-items:center; gap:5px; font-weight:700; color:var(--amber-ink); background:var(--amber-soft); border:1px solid var(--amber-line); border-radius:6px; padding:2px 7px; font-size:11.5px; white-space:nowrap; line-height:1.4;}
+.cell-note{display:block; margin-top:5px; font-size:12px; color:var(--body); line-height:1.55;}
+.cell-chk{text-align:center;}
+.cell-chk input{appearance:none; -webkit-appearance:none; width:18px; height:18px; border:1.5px solid #CBD5E1; border-radius:5px; background:#fff; cursor:pointer; position:relative; margin:2px auto 0; display:block; transition:all .12s; vertical-align:middle;}
+.cell-chk input:hover{border-color:var(--em);}
+.cell-chk input:checked{background:var(--em); border-color:var(--em);}
+.cell-chk input:checked::after{content:""; position:absolute; left:5px; top:1.5px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg);}
+.cell-chk input:focus-visible{outline:2px solid var(--em); outline-offset:2px;}
+.empty-row td{text-align:center; color:var(--muted); padding:34px 14px !important; font-size:13.5px;}
+
+/* generic responsive table */
+table.rtable{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.6;}
+.rtable thead th{background:var(--bg-soft); text-align:left; font-size:11.5px; letter-spacing:.02em; color:var(--muted); font-weight:700; padding:11px 14px; border-bottom:1px solid var(--line); white-space:nowrap;}
+.rtable tbody td{padding:12px 14px; border-bottom:1px solid var(--line-2); vertical-align:top; color:var(--ink-2);}
+.rtable tbody tr:last-child td{border-bottom:0;}
+.rtable td.k{font-weight:700; color:var(--ink); white-space:nowrap;}
+.rtable .q{color:var(--ink-2);}
+.rtable .src{display:block; margin-top:4px; font-size:11.5px; color:var(--faint);}
+
+/* ---------- Notes / accordion ---------- */
+.notes{margin-top:16px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft);}
+.notes li{position:relative; padding-left:14px; font-size:12.8px; line-height:1.68; color:var(--body);}
+.notes li + li{margin-top:5px;}
+.notes li::before{content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--faint);}
+.notes li b{color:var(--ink); font-weight:600;}
+.notes li a{color:var(--em-ink); font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+details.accordion{margin-top:16px; border:1px solid var(--line); border-radius:12px; background:#fff; overflow:hidden;}
+details.accordion summary{list-style:none; cursor:pointer; padding:15px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; font-weight:600; color:var(--ink);}
+details.accordion summary::-webkit-details-marker{display:none;}
+details.accordion summary .chev{width:16px; height:16px; color:var(--muted); transition:transform .2s; flex:none;}
+details.accordion[open] summary .chev{transform:rotate(180deg);}
+details.accordion summary .sum-sub{font-size:12px; color:var(--muted); font-weight:500; margin-left:8px;}
+.acc-body{padding:0 18px 18px;}
+.acc-body .table-card{border-radius:10px;}
+.cc-table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.6;}
+.cc-table thead th{background:var(--bg-soft); text-align:left; font-size:11.5px; color:var(--muted); font-weight:700; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap;}
+.cc-table tbody td{padding:10px 12px; border-bottom:1px solid var(--line-2); vertical-align:top; color:var(--ink-2);}
+.cc-table tbody tr:last-child td{border-bottom:0;}
+.cc-table td.k{font-weight:700; color:var(--ink); white-space:nowrap;}
+.cc-table td.p{white-space:nowrap; font-weight:600; color:var(--ink); font-size:12.5px; font-variant-numeric:tabular-nums;}
+
+/* ---------- Zero strip + bars (tab 2) ---------- */
+.callout{display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center; padding:20px 22px; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:var(--shadow); margin-bottom:22px;}
+.zero-strip{display:grid; grid-template-columns:repeat(4, minmax(78px, 1fr)); gap:8px;}
+.zero-item{border:1px solid var(--line); border-radius:10px; background:var(--bg-soft); padding:10px 10px 8px; text-align:center;}
+.zero-item b{display:block; font-size:26px; line-height:1.1; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
+.zero-item span{display:block; margin-top:4px; font-size:11px; color:var(--muted); white-space:nowrap;}
+.callout-copy p{font-size:14px; line-height:1.7; color:var(--body);}
+.callout-copy p strong{color:var(--ink);}
+.callout-copy .cc-title{font-size:12px; font-weight:700; color:var(--em-d); letter-spacing:.02em; margin-bottom:4px;}
+mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color:inherit; padding:0 1px; font-weight:600;}
+
+.breakdown{display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; margin-bottom:18px;}
+.bd{border:1px solid var(--line); border-radius:12px; background:#fff; padding:12px 14px;}
+.bd .bd-top{display:flex; align-items:baseline; justify-content:space-between; gap:6px; font-size:12.5px; font-weight:600; color:var(--ink-2);}
+.bd .bd-top b{font-size:18px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums;}
+.bd .bd-bar{height:5px; border-radius:99px; background:var(--bg-mute); margin-top:9px; overflow:hidden;}
+.bd .bd-bar i{display:block; height:100%; border-radius:99px; background:var(--ink);}
+.bd.c-red .bd-bar i{background:#DC2626;} .bd.c-amber .bd-bar i{background:#D97706;} .bd.c-violet .bd-bar i{background:#7C3AED;} .bd.c-blue .bd-bar i{background:#2563EB;} .bd.c-teal .bd-bar i{background:#0D9488;}
+
+.hit-row{display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:22px; font-size:12px; color:var(--muted);}
+.hit-row .lbl{font-weight:700; color:var(--ink-2); margin-right:2px;}
+.hit{display:inline-flex; align-items:center; font-size:12px; font-weight:600; color:var(--em-ink); background:var(--em-soft); border:1px solid var(--em-line); padding:3px 9px; border-radius:999px; line-height:1.4; white-space:nowrap;}
+.hit::before{content:"\" "; color:var(--em-d); margin-right:1px;}
+.hit::after{content:" \""; color:var(--em-d); margin-left:1px;}
+
+.risk-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px;}
+.risk{border:1px solid var(--line); border-radius:14px; background:#fff; padding:16px 18px 14px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px;}
+.risk-head{display:flex; align-items:center; flex-wrap:wrap; gap:8px;}
+.rcat{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid transparent; line-height:1.4; white-space:nowrap;}
+.rcat::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex:none;}
+.rcat.c-red{color:var(--red-ink); background:var(--red-soft); border-color:var(--red-line);}
+.rcat.c-amber{color:var(--amber-ink); background:var(--amber-soft); border-color:var(--amber-line);}
+.rcat.c-violet{color:var(--violet-ink); background:var(--violet-soft); border-color:var(--violet-line);}
+.rcat.c-blue{color:var(--blue-ink); background:var(--blue-soft); border-color:var(--blue-line);}
+.rcat.c-teal{color:var(--teal-ink); background:var(--teal-soft); border-color:var(--teal-line);}
+.rref{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; font-weight:700; color:var(--ink-2); background:var(--bg-mute); padding:2px 7px; border-radius:5px; line-height:1.5;}
+.rpage{margin-left:auto; font-size:11.5px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.risk blockquote{margin:0; padding:2px 0 2px 13px; border-left:2px solid var(--em); font-size:13.5px; line-height:1.68; color:var(--ink-2);}
+.risk .hits{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:2px;}
+.risk .hits .hlbl{font-size:11px; font-weight:700; color:var(--faint); letter-spacing:.02em; margin-right:2px; align-self:center;}
+.risk .hits .hit{font-size:11.5px; padding:2px 8px;}
+.risk-quote{display:block;}
+
+/* ---------- Score tab (tab 3) ---------- */
+.pass-strip{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+.pass{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--em-ink); background:var(--em-soft); border:1px solid var(--em-line); padding:6px 12px; border-radius:999px; line-height:1.4;}
+.pass svg{width:13px; height:13px; flex:none;}
+.score-card{border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow); overflow:hidden; margin-bottom:16px;}
+.score-head{padding:18px 20px 14px; border-bottom:1px solid var(--line-2);}
+.score-title{display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.4;}
+.score-title .num{display:inline-flex; width:22px; height:22px; border-radius:6px; background:var(--red-soft); color:var(--red-ink); border:1px solid var(--red-line); font-size:12px; font-weight:800; align-items:center; justify-content:center; flex:none;}
+.score-meta{margin-top:4px; font-size:12px; color:var(--muted);}
+.score-body{padding:16px 20px 18px;}
+.sp-table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.55;}
+.sp-table th{background:var(--bg-soft); text-align:left; font-size:11.5px; color:var(--muted); font-weight:700; padding:9px 10px; border-bottom:1px solid var(--line); white-space:nowrap;}
+.sp-table td{padding:10px; border-bottom:1px solid var(--line-2); vertical-align:top; color:var(--ink-2);}
+.sp-table tr:last-child td{border-bottom:0;}
+.sp-table td.grades{font-size:12px; color:var(--muted);}
+.sp-table td.num, .sp-table th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.sp-table td.score{font-weight:700; color:var(--ink);}
+.sp-table tr.bad td{background:#FFFBF7;}
+.sp-table .verdict{display:inline-flex; align-items:center; gap:4px; font-weight:700; font-size:12px; padding:2px 7px; border-radius:6px; white-space:nowrap;}
+.sp-table .verdict.ok{color:var(--em-ink); background:var(--em-soft); border:1px solid var(--em-line);}
+.sp-table .verdict.ng{color:var(--red-ink); background:var(--red-soft); border:1px solid var(--red-line);}
+.sp-table .verdict small{font-weight:600; opacity:.85;}
+.vspot{display:grid; gap:8px; margin-top:14px;}
+.vspot-item{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:12.5px; color:var(--body); background:var(--red-soft); border:1px solid var(--red-line); border-radius:10px; padding:10px 12px; line-height:1.6;}
+.vspot-item b{color:var(--ink); font-variant-numeric:tabular-nums;}
+.vspot-item .tag{font-size:11.5px; font-weight:800; color:var(--red-ink); background:#fff; border:1px solid var(--red-line); border-radius:6px; padding:1px 7px; white-space:nowrap;}
+.score-foot{margin-top:12px; font-size:12.5px; color:var(--body); line-height:1.65;}
+.score-foot b{color:var(--ink);}
+
+.steps6{display:grid; grid-template-columns:repeat(6, 1fr); gap:8px;}
+.step{border:1px solid var(--line); border-radius:10px; background:var(--bg-soft); padding:11px 8px 9px; text-align:center;}
+.step .k{display:block; font-size:11.5px; font-weight:600; color:var(--muted); white-space:nowrap;}
+.step b{display:block; margin-top:3px; font-size:20px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.25;}
+.step small{display:block; margin-top:2px; font-size:10.5px; color:var(--faint); line-height:1.3;}
+.step.gap{border:1.5px dashed var(--red); background:var(--red-soft);}
+.step.gap b{color:var(--red-ink);}
+.step.gap small{color:var(--red-ink); font-weight:600;}
+.step.miss{background:#fff; border-style:dashed;}
+.step.miss b{color:var(--faint);}
+
+/* ---------- Security / compare ---------- */
+.principles{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:34px;}
+.principle{border:1px solid var(--line); border-radius:14px; background:#fff; padding:18px 18px 16px; box-shadow:var(--shadow);}
+.principle .pi{width:34px; height:34px; border-radius:9px; background:var(--em-soft); border:1px solid var(--em-line); display:flex; align-items:center; justify-content:center; color:var(--em-d); margin-bottom:12px;}
+.principle .pi svg{width:17px; height:17px;}
+.principle h3{font-size:14.5px; font-weight:700; letter-spacing:-.015em; color:var(--ink); margin-bottom:6px; line-height:1.45;}
+.principle p{font-size:12.8px; line-height:1.68; color:var(--body);}
+.compare-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:12px;}
+.compare-head h3{font-size:18px; font-weight:800; letter-spacing:-.025em;}
+.legend{display:flex; flex-wrap:wrap; gap:8px; font-size:11.5px; color:var(--muted); align-items:center;}
+.jbadge{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid transparent; white-space:nowrap; line-height:1.5;}
+.jbadge::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex:none;}
+.jbadge.yes{color:var(--em-ink); background:var(--em-soft); border-color:var(--em-line);}
+.jbadge.no{color:var(--ink-2); background:var(--bg-mute); border-color:var(--line);}
+.jbadge.unk{color:var(--amber-ink); background:var(--amber-soft); border-color:var(--amber-line);}
+.jbadge.diff{color:var(--violet-ink); background:var(--violet-soft); border-color:var(--violet-line);}
+.cmp-cell{font-size:12.8px; line-height:1.66; color:var(--ink-2);}
+.cmp-cell .q{display:block; margin-top:6px; padding-left:10px; border-left:2px solid var(--line); color:var(--ink-2);}
+.cmp-cell .q:first-of-type{margin-top:7px;}
+.cmp-cell .q b{font-weight:600; color:var(--ink);}
+.cmp-cell .src{display:block; margin-top:7px; font-size:11px; color:var(--faint); line-height:1.5;}
+.cmp-table td{min-width:280px;}
+.cmp-table td.k{min-width:96px; font-size:13px;}
+.cmp-note{margin-top:12px; font-size:12px; color:var(--muted); line-height:1.7;}
+.cmp-note b{color:var(--ink-2); font-weight:600;}
+.src-links{margin-top:10px; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12px;}
+.src-links a{color:var(--em-ink); font-weight:600; text-decoration:none; border-bottom:1px solid var(--em-line);}
+.src-links a:hover{border-bottom-color:var(--em);}
+
+/* ---------- Metrics ---------- */
+.stat-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin-bottom:24px;}
+.stat{border:1px solid var(--line); border-radius:16px; background:#fff; padding:20px 20px 18px; box-shadow:var(--shadow); position:relative; overflow:hidden;}
+.stat .lbl{font-size:12.5px; font-weight:600; color:var(--muted); display:flex; align-items:center; gap:7px;}
+.stat .lbl i{width:7px; height:7px; border-radius:50%; background:var(--em); flex:none;}
+.stat .big{margin-top:8px; font-size:clamp(1.9rem, 3.1vw, 2.5rem); font-weight:800; letter-spacing:-.04em; line-height:1.1; color:var(--ink); font-variant-numeric:tabular-nums;}
+.stat .big small{font-size:.5em; font-weight:700; color:var(--muted); letter-spacing:-.01em; margin-left:2px;}
+.stat .sub{margin-top:8px; font-size:12.3px; color:var(--body); line-height:1.55;}
+.stat.warn .lbl i{background:var(--amber);}
+.stat.warn .big{color:var(--amber-ink);}
+.metrics-foot{margin-top:14px; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:#fff; font-size:12.8px; color:var(--body); line-height:1.7;}
+.metrics-foot b{color:var(--ink);}
+
+/* ---------- Pilot ---------- */
+.steps3{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:30px;}
+.step3{border:1px solid var(--line); border-radius:16px; background:#fff; padding:22px 20px 20px; box-shadow:var(--shadow); position:relative;}
+.step3 .n{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background:var(--ink); color:#fff; font-size:13px; font-weight:800; font-variant-numeric:tabular-nums; margin-bottom:14px;}
+.step3 h3{font-size:16px; font-weight:800; letter-spacing:-.02em; margin-bottom:7px; color:var(--ink); line-height:1.4;}
+.step3 p{font-size:13.2px; line-height:1.7; color:var(--body);}
+.step3 .arrow{position:absolute; right:-11px; top:50%; width:20px; height:20px; color:var(--faint); transform:translateY(-50%); z-index:1; background:var(--bg-soft); border-radius:50%; display:none;}
+.pilot-cta{position:relative; overflow:hidden; border-radius:20px; background:var(--ink); color:#fff; padding:38px 36px; display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center;}
+.pilot-cta::before{content:""; position:absolute; right:-120px; top:-140px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(16,185,129,.28), transparent 65%); pointer-events:none;}
+.pilot-cta h3{font-size:clamp(1.35rem, 2.3vw, 1.7rem); font-weight:800; letter-spacing:-.03em; line-height:1.35; margin-bottom:10px;}
+.pilot-cta p{font-size:14.5px; line-height:1.75; color:#CBD5E1; max-width:520px;}
+.pilot-cta p strong{color:#fff; font-weight:600;}
+.cta-actions{display:flex; flex-direction:column; gap:10px; position:relative;}
+.cta-actions .btn{width:100%;}
+.cta-mail{display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; color:#94A3B8; margin-top:2px; font-variant-numeric:tabular-nums; letter-spacing:.01em;}
+.cta-mail svg{width:14px; height:14px;}
+.cta-small{font-size:12px; color:#94A3B8; text-align:center; line-height:1.5;}
+.disclaimer{margin-top:22px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft); font-size:12.8px; color:var(--body); line-height:1.7; display:flex; gap:10px;}
+.disclaimer svg{width:16px; height:16px; color:var(--muted); flex:none; margin-top:3px;}
+.disclaimer b{color:var(--ink);}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--ink); color:#94A3B8; padding:44px 0 26px;}
+.footer-grid{display:grid; grid-template-columns:1.2fr .8fr .9fr; gap:28px; padding-bottom:28px; border-bottom:1px solid rgba(226,232,240,.14);}
+.site-footer .brand{color:#fff;}
+.site-footer .brand-ko{color:#94A3B8; border-left-color:rgba(226,232,240,.2);}
+.footer-note{margin-top:12px; font-size:12.5px; line-height:1.7; max-width:340px;}
+.footer-h{font-size:11.5px; font-weight:700; letter-spacing:.08em; color:#64748B; margin-bottom:10px; text-transform:uppercase;}
+.footer-nav{display:flex; flex-direction:column; gap:7px;}
+.footer-nav a, .footer-contact a{text-decoration:none; color:#CBD5E1; font-size:13.5px;}
+.footer-nav a:hover, .footer-contact a:hover{color:#fff;}
+.footer-contact{display:flex; flex-direction:column; gap:7px;}
+.footer-base{padding-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; font-size:12px; color:#64748B;}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px){
+  .hero-grid{grid-template-columns:1fr; gap:36px;}
+  .hero-panel{max-width:560px;}
+  .principles{grid-template-columns:repeat(2, 1fr);}
+  .stat-grid{grid-template-columns:repeat(2, 1fr);}
+  .breakdown{grid-template-columns:repeat(3, 1fr);}
+}
+@media (max-width: 860px){
+  :root{--nav-h:58px;}
+  .nav-toggle{display:inline-flex;}
+  .nav{position:absolute; top:var(--nav-h); left:-8px; right:-8px; display:none; flex-direction:column; align-items:stretch; gap:2px; background:#fff; border-bottom:1px solid var(--line); box-shadow:var(--shadow-md); padding:8px 16px 16px; border-radius:0 0 14px 14px;}
+  .nav.open{display:flex;}
+  .nav a{padding:12px 10px; font-size:15.5px; border-radius:8px;}
+  .nav a.nav-cta{margin:8px 0 0; text-align:center; padding:12px 16px;}
+  .section{padding:64px 0;}
+  .hero{padding:calc(var(--nav-h) + 44px) 0 52px;}
+  .callout{grid-template-columns:1fr; gap:14px;}
+  .zero-strip{grid-template-columns:repeat(4, 1fr);}
+  .risk-grid{grid-template-columns:1fr;}
+  .steps3{grid-template-columns:1fr;}
+  .pilot-cta{grid-template-columns:1fr; padding:28px 22px;}
+  .footer-grid{grid-template-columns:1fr; gap:22px;}
+  .steps6{grid-template-columns:repeat(3, 1fr);}
+  .sp-table{min-width:560px;}
+
+  /* req table -> cards */
+  .table-card{background:transparent; border:0; box-shadow:none; overflow:visible;}
+  .table-card .table-scroll{overflow:visible;}
+  table.req{min-width:0; display:block;}
+  .req thead{display:none;}
+  .req tbody{display:grid; gap:12px;}
+  .req tbody tr{display:block; border:1px solid var(--line); border-radius:12px; background:#fff; padding:14px 16px; box-shadow:var(--shadow);}
+  .req tbody td{display:grid; grid-template-columns:88px 1fr; gap:10px; border:0; padding:4px 0; font-size:13px;}
+  .req tbody td::before{content:attr(data-label); font-size:11px; font-weight:700; color:var(--muted); padding-top:2px; line-height:1.5;}
+  .req tbody tr:hover td{background:transparent;}
+  .core{min-width:0;}
+  .out{min-width:0;}
+  .req tbody td.cell-chk{display:flex; align-items:center; justify-content:space-between; text-align:left;}
+  .req tbody td.cell-chk::before{padding-top:0;}
+  .req tbody td.cell-chk input{margin:0;}
+  .empty-row td{display:block !important;}
+  .empty-row td::before{display:none;}
+
+  /* generic rtable -> cards */
+  table.rtable{display:block;}
+  .rtable thead{display:none;}
+  .rtable tbody{display:block;}
+  .rtable tbody tr{display:block; border:1px solid var(--line); border-radius:12px; background:#fff; padding:12px 14px; margin-bottom:12px;}
+  .rtable tbody tr:last-child{margin-bottom:0;}
+  .rtable tbody td{display:grid; grid-template-columns:86px 1fr; gap:8px; border:0; padding:4px 0; font-size:12.8px;}
+  .rtable tbody td::before{content:attr(data-label); font-size:11px; font-weight:700; color:var(--muted); padding-top:2px; line-height:1.5;}
+  .rtable td.k{white-space:normal;}
+  .cmp-table td{min-width:0;}
+  .cmp-table td.k{min-width:0;}
+  .rtable tbody td.k-cell{display:block; padding-bottom:8px; margin-bottom:4px; border-bottom:1px dashed var(--line); font-size:14px;}
+  .rtable tbody td.k-cell::before{display:none;}
+  .acc-body{padding:0 12px 14px;}
+  .cc-table{display:block;}
+  .cc-table thead{display:none;}
+  .cc-table tbody, .cc-table tr, .cc-table td{display:block;}
+  .cc-table tbody tr{border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:#fff;}
+  .cc-table tbody tr:last-child{margin-bottom:0;}
+  .cc-table tbody td{border:0; padding:3px 0; display:grid; grid-template-columns:70px 1fr; gap:8px; font-size:12.5px;}
+  .cc-table tbody td::before{content:attr(data-label); font-size:10.5px; font-weight:700; color:var(--muted); padding-top:2px;}
+  .cc-table td.k{white-space:normal;}
+}
+@media (max-width: 640px){
+  .container{padding:0 18px;}
+  .hero h1{letter-spacing:-.045em;}
+  .lede{font-size:1.02rem;}
+  .hero-actions .btn{flex:1 1 100%;}
+  .principles{grid-template-columns:1fr;}
+  .stat-grid{grid-template-columns:1fr 1fr; gap:10px;}
+  .stat{padding:16px 14px 14px;}
+  .breakdown{grid-template-columns:repeat(2, 1fr);}
+  .zero-strip{grid-template-columns:repeat(2, 1fr);}
+  .tabs{margin-left:-18px; margin-right:-18px; padding:0 12px;}
+  .tab{padding:11px 10px; font-size:14px;}
+  .req-tools{flex-direction:column; align-items:stretch;}
+  .search{max-width:none;}
+  .panel-list .val{font-size:14px;}
+  .vspot-item{font-size:12px;}
+  .pilot-cta{padding:24px 18px;}
+  .sp-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .score-body{padding:14px 14px 16px;}
+  .score-head{padding:16px 16px 12px;}
+  .footer-base{flex-direction:column;}
+  .meta-line{font-size:12px;}
+  .rpage{margin-left:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#sample">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#top" aria-label="BidGuard 홈">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5 4.5 7v8.2c0 6.6 4.6 11.6 11.5 14.3 6.9-2.7 11.5-7.7 11.5-14.3V7L16 2.5Z" fill="#0F172A"/><path d="M10.6 16.1l3.6 3.6 7.2-7.4" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>BidGuard</span>
+      <span class="brand-ko">비즈가드</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 섹션">
+      <a href="#sample">샘플</a>
+      <a href="#security">보안·비교</a>
+      <a href="#metrics">검증 수치</a>
+      <a class="nav-cta" href="#pilot">파일럿 문의</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span>공개 RFP 1차 샘플 검수 완료 — H대 · 29쪽</span>
+        <h1 id="hero-title">제안서 쓰기 전에,<br><span class="hl">실격·감점</span>부터 <span class="em">0건</span>으로.</h1>
+        <p class="lede">공공 RFP의 요구사항·위험 조건·배점 오기를 <strong>원문 쪽수 근거</strong>와 함께 1차 검수하는 내부 검토 보조 도구입니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sample">실제 샘플 보기
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#pilot">건당 파일럿 문의</a>
+        </div>
+        <p class="hero-note"><span>공개 RFP 1차 샘플(H대 · 29쪽) 기준</span><span>결제 버튼 없음</span><span>문의는 이메일로</span></p>
+      </div>
+
+      <aside class="hero-panel" aria-label="H대 공개 RFP 검수 요약">
+        <div class="panel-head">
+          <span>검수 요약 — H대 공개 RFP</span>
+          <span class="panel-tag">29쪽 · 2026-12-27</span>
+        </div>
+        <ul class="panel-list">
+          <li>
+            <span class="pl"><i></i>요구사항 대응표</span><span class="val">16 / 16</span>
+            <span class="sub">3중 대조 · 누락 0 · 오탐 0</span>
+          </li>
+          <li>
+            <span class="pl"><i></i>숨은 위험 조건</span><span class="val">34건</span>
+            <span class="sub">표제어 “실격·감점” 0건 → 대체 표현으로 탐지</span>
+          </li>
+          <li>
+            <span class="pl"><i class="warn"></i>배점표 오기·불일치</span><span class="val">2건 적발</span>
+            <span class="sub">4.85 vs 4.75 · 4.00 vs 3.50 · 4건 구간 누락</span>
+          </li>
+        </ul>
+        <div class="panel-foot">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>
+          원문 근거 연결 100% · 공개 RFP 1차 샘플(H대 · 29쪽) 기준
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 01 SAMPLE ================= -->
+  <section class="section" id="sample" aria-labelledby="sample-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-num">01 · 실제 검증 샘플</span>
+        <h2 id="sample-title">H대 공개 RFP 29쪽, 원문과 대조한 결과 그대로</h2>
+        <p>공개 RFP 1건(H대 · 수도권 4년제 사립대 · 29쪽)을 원문 그대로 추출·대조한 결과입니다. 기관명·공고번호 등 식별 정보는 익명으로 표기했고, 사업예산·입찰가격 평가 등 <strong>가격 관련 내용은 싣지 않았습니다.</strong></p>
+        <div class="meta-line"><span>분석·확인일 2026-12-27</span><span>원문 표기 2026. 07.</span><span>인쇄 쪽번호 기준</span></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="샘플 검수 결과 탭">
+        <button class="tab" role="tab" id="tab-req" aria-selected="true" aria-controls="panel-req" type="button">① 요구사항 대응표 <span class="cnt">16/16</span></button>
+        <button class="tab" role="tab" id="tab-risk" aria-selected="false" aria-controls="panel-risk" tabindex="-1" type="button">② 숨은 위험 조건 <span class="cnt">34건 중 대표 13건</span></button>
+        <button class="tab" role="tab" id="tab-score" aria-selected="false" aria-controls="panel-score" tabindex="-1" type="button">③ 배점표 오기·불일치 <span class="cnt">2건</span></button>
+      </div>
+
+      <!-- ---------- TAB 1 ---------- -->
+      <div class="tabpanel" id="panel-req" role="tabpanel" aria-labelledby="tab-req">
+        <div class="req-tools">
+          <div class="chips" role="group" aria-label="요구사항 분류 필터" id="reqChips">
+            <button class="chip" type="button" data-cat="ALL" aria-pressed="true">전체 <span class="n">16</span></button>
+            <button class="chip" type="button" data-cat="SFR" aria-pressed="false">SFR 기능 <span class="n">6</span></button>
+            <button class="chip" type="button" data-cat="PER" aria-pressed="false">PER 성능 <span class="n">2</span></button>
+            <button class="chip" type="button" data-cat="DAR" aria-pressed="false">DAR 데이터 <span class="n">2</span></button>
+            <button class="chip" type="button" data-cat="SER" aria-pressed="false">SER 보안 <span class="n">2</span></button>
+            <button class="chip" type="button" data-cat="COR" aria-pressed="false">COR 제약 <span class="n">1</span></button>
+            <button class="chip" type="button" data-cat="PSR" aria-pressed="false">PSR 지원 <span class="n">3</span></button>
+          </div>
+          <label class="search">
+            <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">요구사항 검색</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            <input type="search" id="reqSearch" placeholder="ID·핵심·산출물 검색 (예: RAG, 위젯)" autocomplete="off">
+          </label>
+        </div>
+        <p class="req-count" id="reqCount" aria-live="polite"></p>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="req" id="reqTable">
+              <thead>
+                <tr>
+                  <th scope="col">요구사항 ID</th>
+                  <th scope="col">원문 근거 쪽·절</th>
+                  <th scope="col">요구사항 핵심</th>
+                  <th scope="col">산출물</th>
+                  <th scope="col">실격·감점 여부</th>
+                  <th scope="col">발주처 확인 필요 여부</th>
+                  <th scope="col" style="text-align:center;">대응 체크</th>
+                </tr>
+              </thead>
+              <tbody id="reqBody"><!-- JS renders --></tbody>
+            </table>
+          </div>
+        </div>
+
+        <ul class="notes">
+          <li><b>필수/선택 표기 없음</b> — 이 RFP는 요구사항별 “필수/선택” 열이 없습니다. p.19 Ⅴ-3-다의 “평가 항목과 관련된 내용은 빠짐없이 작성하여야 한다”에 따라 16건 전부를 제안서 반영 대상으로 처리했습니다.</li>
+          <li><b>실격·감점 여부 “없음”의 뜻</b> — 16개 요구사항 ID에 직접 연결된 실격·무효·감점 조항은 없습니다(전문에 “실격”·“감점” 표제어 0건). 대신 16건 전부에 공통 적용되는 조항 13건이 있습니다 → 아래 “공통 적용 조항” 및 ②번 탭.</li>
+          <li><b>산출물</b> — COR-001 1건이 원문 “해당 사항 없음”이라, 문서명 기준 중복 제외 산출물은 15종입니다.</li>
+          <li><b>발주처 확인 필요 3건</b> — SFR-002(명칭 불일치) · DAR-002(대학 정책 미첨부) · PSR-001(기한 미명시). 배점표 원문 불일치 2건은 ③번 탭에 정리했습니다.</li>
+          <li><b>대응 체크(☐)</b> — ☐ 대응 / ☐ 부분 / ☐ 미대응 체크용입니다. 이 브라우저에서만 임시로 체크되고 저장되지 않습니다.</li>
+        </ul>
+
+        <details class="accordion">
+          <summary>
+            <span>16건 전건에 공통 적용되는 조항 13건 보기 <span class="sum-sub">실격·무효·감점 · 원문 그대로</span></span>
+            <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>
+          </summary>
+          <div class="acc-body">
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="cc-table" id="ccTable">
+                  <thead><tr><th scope="col">구분</th><th scope="col">쪽·절</th><th scope="col">원문 그대로</th></tr></thead>
+                  <tbody>
+                    <tr><td class="k" data-label="구분">허위 제안 → 무효</td><td class="p" data-label="쪽·절">p.20 · Ⅴ-3-마</td><td data-label="원문 그대로">“제안된 내용이 사실과 다르거나 허위로 판명될 경우, 이로 인해 발생하는 모든 민·형사상 책임은 제안서를 제출한 업체에 있으며, 이에 따른 모든 행위를 무효로 한다.”</td></tr>
+                    <tr><td class="k" data-label="구분">모호한 표현 → 불가능 평가</td><td class="p" data-label="쪽·절">p.20 · Ⅴ-3-마</td><td data-label="원문 그대로">“제안서 내용은 명확한 용어를 사용하며, ‘～를 제공할 수도 있다’, ‘～이 가능하다’, ‘～를 고려하고 있다’ 등과 같이 모호한 표현은 제안서 평가 시 불가능한 것으로 평가한다.”</td></tr>
+                    <tr><td class="k" data-label="구분">85% 미만 → 협상 제외</td><td class="p" data-label="쪽·절">p.23 · Ⅴ-5-가<br>p.26 · Ⅴ-6-가</td><td data-label="원문 그대로">“제안서 평가 결과, 기술능력평가 점수가 기술평가분야 배점한도의 85% 이상(76.5점)인 자를 협상적격자로 선정한다.” / “…85% 미만인 사업자는 협상에서 제외한다.”</td></tr>
+                    <tr><td class="k" data-label="구분">100쪽 초과 불가</td><td class="p" data-label="쪽·절">p.19 · Ⅴ-3-다</td><td data-label="원문 그대로">“제안서는 파워포인트나 워드프로세서로 작성함을 원칙으로 하며, A4지 기준 100페이지를 넘을 수 없다.”</td></tr>
+                    <tr><td class="k" data-label="구분">평가 항목 누락 금지</td><td class="p" data-label="쪽·절">p.19 · Ⅴ-3-다</td><td data-label="원문 그대로">“제안서의 구성은 제안서 작성 목차 및 세부 작성 지침에 명시된 순서에 따라 각각 세분하여 작성하되, 평가 항목과 관련된 내용은 빠짐없이 작성하여야 한다.”</td></tr>
+                    <tr><td class="k" data-label="구분">최종 검수 불가 시 철거·회수</td><td class="p" data-label="쪽·절">p.17 · Ⅲ-5-다</td><td data-label="원문 그대로">“최종 검수 결과 운용이 불가하다고 판단되거나 물품의 하자발생으로 계약조건을 이행하지 못하는 것으로 판단될 경우, 본교의 요구에 의해 수행 업체는 납품 및 설치한 모든 물품을 철거 및 회수해야 하며 그 비용은 수행 업체가 부담한다.”</td></tr>
+                    <tr><td class="k" data-label="구분">하자보수 24시간 이내 조치</td><td class="p" data-label="쪽·절">p.16 · Ⅲ-4-가</td><td data-label="원문 그대로">“구축 업체는 검수 후 하자 보수 기간 동안 장애 또는 문제가 발생하거나, 보안 및 시스템의 취약점(최신 보안 패치 포함)이 발견되는 경우 즉시 통보하고 24시간 이내에 보안 조치, 결함 제거 및 기술지원을 수행하여야 한다.”</td></tr>
+                    <tr><td class="k" data-label="구분">보안 각서·보안교육 결과보고</td><td class="p" data-label="쪽·절">p.15 · Ⅲ-1-라</td><td data-label="원문 그대로">“본 사업에 투입되는 인력에 대한 별도 양식의 보안 각서를 제출해야 한다.” / “정보보안 책임자 및 담당자를 지정해 보안 업무를 관리하고, 계획을 수립해야 하며, 프로젝트 참여자에 대한 주기적인 보안 교육을 시행하고, 이에 대한 결과보고서를 제출해야 한다.”</td></tr>
+                    <tr><td class="k" data-label="구분">하자이행보증증권</td><td class="p" data-label="쪽·절">p.17 · Ⅲ-5-마</td><td data-label="원문 그대로">“수행 업체는 본교에서 하자이행보증증권 요청 시 제출한다.”</td></tr>
+                    <tr><td class="k" data-label="구분">하도급 불허(참가자격)</td><td class="p" data-label="쪽·절">p.18 · Ⅴ-2-가</td><td data-label="원문 그대로">“본 사업은 하도급 불허”</td></tr>
+                    <tr><td class="k" data-label="구분">평가 결과 이의 제기 불가</td><td class="p" data-label="쪽·절">p.23 · Ⅴ-5-나</td><td data-label="원문 그대로">“제안 업체는 평가 결과에 대하여 이의를 제기할 수 없다.”</td></tr>
+                    <tr><td class="k" data-label="구분">제안 내용 변경 금지</td><td class="p" data-label="쪽·절">p.19 · Ⅴ-3-라</td><td data-label="원문 그대로">“제출된 제안서의 내용은 우리 대학의 승인 없이 변경(수정, 추가, 삭제)할 수 없으며, 계약체결 시 계약조건으로 간주된다.”</td></tr>
+                    <tr><td class="k" data-label="구분">추가 자료·현지실사 응해야</td><td class="p" data-label="쪽·절">p.20 · Ⅴ-3-마</td><td data-label="원문 그대로">“우리 대학교는 제안 내용에 대한 확인을 위하여 추가 자료 요청 또는 현지실사를 할 수 있으며, 이의 경우 입찰 참가자는 이에 응해야 한다.”</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <ul class="notes" style="margin-top:16px;">
+          <li><b>쪽수 표기</b> — 인쇄 쪽번호 기준입니다. PDF 파일 인덱스는 인쇄 쪽 + 2입니다.</li>
+          <li><b>대조 방식</b> — 요구사항 요약표(p.2~3) · 요구사항 목록(p.3~4) · 상세 요구사항(p.4~12) 3중 대조 결과 <b>16 / 16 전수, 누락 0 · 오탐 0</b>.</li>
+        </ul>
+      </div>
+
+      <!-- ---------- TAB 2 ---------- -->
+      <div class="tabpanel" id="panel-risk" role="tabpanel" aria-labelledby="tab-risk" hidden>
+        <div class="callout">
+          <div class="zero-strip" aria-label="표제어 직접 검색 결과">
+            <div class="zero-item"><b>0</b><span>“입찰 무효”</span></div>
+            <div class="zero-item"><b>0</b><span>“부적격”</span></div>
+            <div class="zero-item"><b>0</b><span>“감점”</span></div>
+            <div class="zero-item"><b>0</b><span>“실격”</span></div>
+          </div>
+          <div class="callout-copy">
+            <p class="cc-title">표제어 직접 검색 결과 — 모두 0건</p>
+            <p>이 RFP 전문 29쪽에는 “입찰 무효 · 부적격 · 감점 · 실격” 표제어가 <strong>한 번도 나오지 않습니다.</strong> 위험 조항은 대신 <strong>“무효로 한다”, “협상에서 제외”, “참여를 제한”, “불허”, “초과하지 못함”</strong> 같은 다른 표현으로 흩어져 있어, 키워드 4개만 검색하면 0건으로 보입니다.</p>
+          </div>
+        </div>
+
+        <div class="breakdown" aria-label="위험 조건 34건 분류">
+          <div class="bd c-red"><div class="bd-top"><span>입찰 무효</span><b>1</b></div><div class="bd-bar"><i style="width:5.6%"></i></div></div>
+          <div class="bd c-amber"><div class="bd-top"><span>부적격·협상배제</span><b>5</b></div><div class="bd-bar"><i style="width:27.8%"></i></div></div>
+          <div class="bd c-violet"><div class="bd-top"><span>감점(점수 영향)</span><b>3</b></div><div class="bd-bar"><i style="width:16.7%"></i></div></div>
+          <div class="bd c-blue"><div class="bd-top"><span>참가자격 제한</span><b>7</b></div><div class="bd-bar"><i style="width:38.9%"></i></div></div>
+          <div class="bd c-teal"><div class="bd-top"><span>기한·형식</span><b>18</b></div><div class="bd-bar"><i style="width:100%"></i></div></div>
+        </div>
+
+        <div class="hit-row">
+          <span class="lbl">검수 기준에 포함한 대체 표현 세트</span>
+          <span class="hit">무효로 한다</span><span class="hit">협상에서 제외</span><span class="hit">참여를 제한</span><span class="hit">참여할 수 없음</span><span class="hit">불허</span><span class="hit">초과하지 못함</span><span class="hit">인정하지 않음</span><span class="hit">이의를 제기할 수 없다</span><span class="hit">불가능한 것으로 평가</span>
+        </div>
+
+        <div class="risk-grid" id="riskGrid">
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-red">입찰 무효</span><span class="rref">A-1</span><span class="rpage">p.20 · Ⅴ-3-마 유의사항</span></div>
+            <blockquote>“제안된 내용이 사실과 다르거나 허위로 판명될 경우, 이로 인해 발생하는 모든 민·형사상 책임은 제안서를 제출한 업체에 있으며, 이에 따른 모든 행위를 <mark>무효로 한다</mark>.”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">무효로 한다</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-amber">부적격·협상배제</span><span class="rref">B-1</span><span class="rpage">p.23 Ⅴ-5-가 / p.26 Ⅴ-6-가</span></div>
+            <blockquote>“제안서 평가 결과, 기술능력평가 점수가 기술능력평가 분야의 배점 한도의 85% 이상(76.5점)인 자를 협상적격자로 선정하며, <mark>85% 미만인 사업자는 협상에서 제외한다</mark>.”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">협상에서 제외</span><span class="hit">85% 미만</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-amber">부적격·협상배제</span><span class="rref">B-2</span><span class="rpage">p.20 · Ⅴ-3-마 유의사항</span></div>
+            <blockquote>“제안서 내용은 명확한 용어를 사용하며, ‘～를 제공할 수도 있다’, ‘～이 가능하다’, ‘～를 고려하고 있다’ 등과 같이 모호한 표현은 제안서 평가 시 <mark>불가능한 것으로 평가한다</mark>.”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">불가능한 것으로 평가</span><span class="hit">~할 수도 있다 / ~이 가능하다</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-amber">부적격·협상배제</span><span class="rref">B-5</span><span class="rpage">p.23 · Ⅴ-5-나</span></div>
+            <blockquote>“제안 업체는 평가 결과에 대하여 <mark>이의를 제기할 수 없다</mark>.”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">이의를 제기할 수 없다</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-violet">감점(점수 영향)</span><span class="rref">C-2</span><span class="rpage">pp.25~26 · Ⅴ-5-라 수행실적</span></div>
+            <blockquote>“수행실적인정 기준: <mark>최근 3년 이내 대학을 대상으로 RAG 기반 챗봇 구축 사업 실적</mark>” / 점수표(배점 10점): “5건 이상 10 / 3건 7 / 2건 5 / 1건 3”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">대학 대상 RAG 챗봇 실적만 인정</span><span class="hit">4건 구간 없음</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-blue">참가자격 제한</span><span class="rref">D-2</span><span class="rpage">p.18 · Ⅴ-2-가 공통사항</span></div>
+            <blockquote>“대기업 및 중견기업인 소프트웨어 사업자의 입찰참여를 <mark>제한한다</mark>.”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">참여를 제한</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-blue">참가자격 제한</span><span class="rref">D-5</span><span class="rpage">p.18 · Ⅴ-2-가 공통사항</span></div>
+            <blockquote>“… 직접생산확인증명서[정보시스템개발서비스 (세부품명번호 10자리 : 8111159901)]를 <mark>입찰 마감일의 전일까지 소지한 업체</mark>”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">마감일 전일까지 소지</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-blue">참가자격 제한</span><span class="rref">D-6</span><span class="rpage">p.18 · Ⅴ-2-가 공통사항</span></div>
+            <blockquote>“<mark>본 사업은 하도급 불허</mark>”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">불허</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-teal">기한·형식</span><span class="rref">E-2</span><span class="rpage">p.19 · Ⅴ-3-가</span></div>
+            <blockquote>“제출 기한 및 장소: <mark>입찰유의서에 의함</mark>” / “입찰참가자격 증빙서류(입찰공고문 참조)”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">원문 미기재 → 공고문 확인</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-teal">기한·형식</span><span class="rref">E-3</span><span class="rpage">p.19 · Ⅴ-3-다</span></div>
+            <blockquote>“제안서는 파워포인트나 워드프로세서로 작성함을 원칙으로 하며, A4지 기준 <mark>100페이지를 넘을 수 없다</mark>.”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">넘을 수 없다</span><span class="hit">100쪽</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-teal">기한·형식</span><span class="rref">E-7</span><span class="rpage">p.23 · Ⅴ-5-가</span></div>
+            <blockquote>“제안 설명(발표)은 제안사의 사업 책임자 또는 사업관리자(PM)가 직접 발표하며, 동영상 등을 이용한 간접 발표는 <mark>불허한다</mark>.”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">불허한다</span><span class="hit">PM 직접 발표</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-teal">기한·형식</span><span class="rref">E-8</span><span class="rpage">p.21 · Ⅴ-4 목차 비고</span></div>
+            <blockquote>“유상 유지 보수비용은 구축비의 15%를 <mark>초과하지 못함</mark>”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">초과하지 못함</span></div>
+          </article>
+          <article class="risk">
+            <div class="risk-head"><span class="rcat c-teal">기한·형식</span><span class="rref">E-11</span><span class="rpage">p.16 · Ⅲ-4-가</span></div>
+            <blockquote>“구축 업체는 검수 후 하자 보수 기간 동안 장애 또는 문제가 발생하거나, 보안 및 시스템의 취약점(최신 보안 패치 포함)이 발견되는 경우 즉시 통보하고 <mark>24시간 이내에</mark> 보안 조치, 결함 제거 및 기술지원을 수행하여야 한다.”</blockquote>
+            <div class="hits"><span class="hlbl">탐지 표현</span><span class="hit">24시간 이내</span></div>
+          </article>
+        </div>
+
+        <ul class="notes" style="margin-top:16px;">
+          <li><b>합계 34건</b> — 입찰 무효 1 + 부적격·협상배제 5 + 감점(점수 영향) 3 + 참가자격 제한 7 + 기한·형식 18 = 34건. 위 카드는 34건 중 대표 13건 발췌입니다.</li>
+          <li><b>34건 전체 체크리스트</b>(원문 쪽·절·발췌 그대로·확인란)는 파일럿 검수 결과에 포함됩니다.</li>
+          <li><b>공통 조항</b> — 요구사항 16건 전건에 공통 적용되는 조항 13건은 ①번 탭의 “공통 적용 조항”에서 확인할 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <!-- ---------- TAB 3 ---------- -->
+      <div class="tabpanel" id="panel-score" role="tabpanel" aria-labelledby="tab-score" hidden>
+        <div class="pass-strip" aria-label="검산 통과 항목">
+          <span class="pass"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>기술 90(정량 15 + 정성 75) + 가격 10 = 100 ✓</span>
+          <span class="pass"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>협상적격 85% = 76.5점 ✓</span>
+          <span class="pass"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>발표 15분 + 질의응답 10분 = 25분 ✓</span>
+        </div>
+
+        <div class="score-card">
+          <div class="score-head">
+            <div class="score-title"><span class="num">1</span>경영상태 신용평가등급 평점표 — ‘평점(비율)’과 ‘점수’가 2개 행 불일치</div>
+            <div class="score-meta">p.25 · Ⅴ-5-라 경영상태 (배점 5점) · 원문 그대로 옮김 · 검산: 배점 5점 × 평점</div>
+          </div>
+          <div class="score-body">
+            <div class="sp-table-wrap">
+              <table class="sp-table">
+                <thead>
+                  <tr><th scope="col">신용평가등급 (회사채 / 기업어음 / 기업신용평가등급)</th><th scope="col" class="num">평점(원문)</th><th scope="col" class="num">점수(원문)</th><th scope="col" class="num">검산 5 × 평점</th><th scope="col">판정</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="grades">AAA, AA+, AA0, AA-, A+, A0, A-, BBB+, BBB0 / A1, A2+, A20, A2-, A3+, A30 / AAA, AA+, AA0, AA-, A+, A0, A-, BBB+, BBB0</td><td class="num">배점의 100%</td><td class="num score">5.00</td><td class="num">5.00</td><td><span class="verdict ok">✓ 일치</span></td></tr>
+                  <tr class="bad"><td class="grades">BBB-, BB+, BB0, BB- / A3-, B+, B0 / BBB-, BB+, BB0, BB-</td><td class="num">배점의 95%</td><td class="num score">4.85</td><td class="num">4.75</td><td><span class="verdict ng">✗ +0.10 <small>· 점수÷5 = 97.0%</small></span></td></tr>
+                  <tr><td class="grades">B+, B0, B- / B- / B+, B0, B-</td><td class="num">배점의 90%</td><td class="num score">4.50</td><td class="num">4.50</td><td><span class="verdict ok">✓ 일치</span></td></tr>
+                  <tr class="bad"><td class="grades">CCC+ 이하 / C 이하 / CCC+ 이하</td><td class="num">배점의 70%</td><td class="num score">4.00</td><td class="num">3.50</td><td><span class="verdict ng">✗ +0.50 <small>· 점수÷5 = 80.0%</small></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="vspot">
+              <div class="vspot-item"><span class="tag">95%</span><span>5점 × 95% = <b>4.75</b> 기대 ↔ 원문 점수 <b>4.85</b> (+0.10 · 원문 점수 기준 97.0%)</span></div>
+              <div class="vspot-item"><span class="tag">70%</span><span>5점 × 70% = <b>3.50</b> 기대 ↔ 원문 점수 <b>4.00</b> (+0.50 · 원문 점수 기준 80.0%)</span></div>
+            </div>
+            <p class="score-foot"><b>확인 필요:</b> 평점 비율(95%·70%)과 점수(4.85·4.00) 중 어느 쪽이 기준인지. 실무 계산은 원문의 점수 열(5.00 / 4.85 / 4.50 / 4.00)을 기준으로 하되, <b>발주처 질의로 확인</b>을 권장합니다.</p>
+          </div>
+        </div>
+
+        <div class="score-card">
+          <div class="score-head">
+            <div class="score-title"><span class="num">2</span>수행실적 점수표 — ‘4건’ 구간 누락</div>
+            <div class="score-meta">p.26 · Ⅴ-5-라 수행실적 (배점 10점) · 원문 그대로 옮김</div>
+          </div>
+          <div class="score-body">
+            <div class="steps6" aria-label="수행실적 점수표">
+              <div class="step miss"><span class="k">0건</span><b>—</b><small>원문 미표기</small></div>
+              <div class="step"><span class="k">1건</span><b>3</b></div>
+              <div class="step"><span class="k">2건</span><b>5</b></div>
+              <div class="step"><span class="k">3건</span><b>7</b></div>
+              <div class="step gap"><span class="k">4건</span><b>?</b><small>원문 없음</small></div>
+              <div class="step"><span class="k">5건 이상</span><b>10</b></div>
+            </div>
+            <p class="score-foot"><b>확인 필요:</b> 4건 보유 시 점수(5건 10점과 3건 7점 사이 추정 금지), 0건 시 점수(원문 근거 없음). 추정하지 않고 <b>발주처 확인 항목</b>으로 분리했습니다.</p>
+          </div>
+        </div>
+
+        <div class="score-card">
+          <div class="score-head">
+            <div class="score-title"><span class="num" style="background:var(--amber-soft); color:var(--amber-ink); border-color:var(--amber-line);">+</span>그 밖의 원문 불일치·미기재 — 확인 항목 5건</div>
+            <div class="score-meta">원문 대조 중 발견 · 발주처 질의 또는 참고 문서 확인 항목</div>
+          </div>
+          <div class="score-body">
+            <div class="table-card">
+              <div class="table-scroll">
+                <table class="rtable" id="otherIssues">
+                  <thead><tr><th scope="col">#</th><th scope="col">항목</th><th scope="col">원문 위치</th><th scope="col">내용</th><th scope="col">확인처</th></tr></thead>
+                  <tbody>
+                    <tr><td class="k" data-label="#">1</td><td class="k" data-label="항목">SFR-002 요구사항명 불일치</td><td data-label="원문 위치">요약표·목록 p.2~3 ↔ 상세 p.4</td><td data-label="내용">목록 “학사, 입시, 행정 안내 AI Chat” ↔ 상세 “학사, 입시, 행정, 연구, 산학 안내 AI Chat”</td><td data-label="확인처">발주처 질의</td></tr>
+                    <tr><td class="k" data-label="#">2</td><td class="k" data-label="항목">DAR-002 “대학의 정책” 미첨부</td><td data-label="원문 위치">p.9 · Ⅱ-2(데이터)</td><td data-label="내용">“관련 법령 및 대학의 정책을 준수하여야 함” — 대학 내부 정책 문서가 RFP에 없음</td><td data-label="확인처">대학 정책 자료 요청</td></tr>
+                    <tr><td class="k" data-label="#">3</td><td class="k" data-label="항목">PSR-001 “정해진 기일” 미명시</td><td data-label="원문 위치">p.11 · Ⅱ-2(프로젝트 지원)</td><td data-label="내용">“계약체결 후 정해진 기일 이내에 … 테스트 환경 및 관련 자료를 제공” — 기일·범위 미기재</td><td data-label="확인처">발주처 질의</td></tr>
+                    <tr><td class="k" data-label="#">4</td><td class="k" data-label="항목">제출 기한·장소</td><td data-label="원문 위치">p.19 · Ⅴ-3-가</td><td data-label="내용">“제출 기한 및 장소: 입찰유의서에 의함” / “입찰참가자격 증빙서류(입찰공고문 참조)”</td><td data-label="확인처">입찰공고문·입찰유의서</td></tr>
+                    <tr><td class="k" data-label="#">5</td><td class="k" data-label="항목">제안서 100쪽 산정 범위</td><td data-label="원문 위치">p.19 · Ⅴ-3-다</td><td data-label="내용">“A4지 기준 100페이지를 넘을 수 없다” — 표지·목차·별첨 포함 여부 미기재</td><td data-label="확인처">발주처 문의</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="notes">
+          <li><b>원문 자체의 불일치입니다</b> — 우리 추출·계산 오류가 아니라 RFP 원문의 표기 사이가 어긋난 것으로, 제안서 작성 전 발주처에 질의할 사항으로 정리했습니다.</li>
+          <li><b>합계 검산은 통과</b> — 기술 90 + 가격 10 = 100, 협상적격 85%(76.5점) = 90 × 0.85 모두 원문 표기와 일치합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 SECURITY ================= -->
+  <section class="section soft" id="security" aria-labelledby="security-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-num">02 · 보안·처리 원칙</span>
+        <h2 id="security-title">문서를 어떻게 다루는지, 경쟁사 공개 페이지에는 뭐라고 적혀 있는지</h2>
+        <p>BidGuard(비즈가드)의 처리·검토 원칙과, 가입·결제 없이 열람 가능한 <strong>공식 공개 페이지만 직접 확인한</strong> 6개 항목 비교입니다.</p>
+        <div class="meta-line"><span>경쟁사 확인일 2026-12-27</span><span>공개 페이지만 확인</span><span>문구 없음 / 미확인 구분</span></div>
+      </div>
+
+      <div class="principles">
+        <article class="principle">
+          <div class="pi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h8l4 4v10H4V3z"/><path d="M12 3v4h4"/><path d="M7 11h6M7 14h4"/></svg></div>
+          <h3>공개 문서만으로 1차 검증</h3>
+          <p>검증 샘플은 로그인 없이 내려받은 공개 RFP 7개 파일(PDF 3 · HWP 4)입니다. 7개 모두 원문 추출 정상·SHA-256 일치를 확인한 파일만 사용했습니다.</p>
+        </article>
+        <article class="principle">
+          <div class="pi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg></div>
+          <h3>원문 근거 우선</h3>
+          <p>요구사항마다 원문 쪽·절과 산출물을 그대로 붙이고, 위험 조항은 원문 발췌 그대로 인용합니다. 원문에서 확인되지 않으면 추정하지 않고 ‘발주처 확인 필요’로 분리합니다.</p>
+        </article>
+        <article class="principle">
+          <div class="pi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg></div>
+          <h3>1차 자동 검수 + 사람 교차 확인</h3>
+          <p>자동 추출·검색 결과를 원문 페이지와 대조해 사람이 교차 확인합니다. 표제어 검색만으로 놓치는 조항은 대체 표현 세트로 함께 잡습니다.</p>
+        </article>
+        <article class="principle">
+          <div class="pi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5l6 2.4v4.4c0 4-2.6 6.9-6 8.2-3.4-1.3-6-4.2-6-8.2V4.9l6-2.4z"/></svg></div>
+          <h3>내부 검토 보조 도구</h3>
+          <p>BidGuard는 내부 검토 보조 도구이며, 최종 판단·제출 책임은 클라이언트 담당자에게 있습니다. 입찰 결과를 보장하지 않습니다.</p>
+        </article>
+        <article class="principle">
+          <div class="pi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8.5" width="12" height="8" rx="2"/><path d="M7 8.5V6a3 3 0 016 0v2.5"/></svg></div>
+          <h3>문서 처리·보관·파기 기준</h3>
+          <p>파일럿으로 받은 문서의 처리 범위·보관 기간·파기 방식은 진행 전에 서면으로 안내합니다. 확인되지 않은 보안 문구는 사이트에 단정해 쓰지 않습니다.</p>
+        </article>
+        <article class="principle">
+          <div class="pi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l2 4.2 4.6.6-3.4 3.2.9 4.6L10 13.4 5.9 15.6l.9-4.6L3.4 7.8 8 7.2 10 3z"/></svg></div>
+          <h3>확인되지 않은 것은 ‘미확인’으로</h3>
+          <p>경쟁사 비교표도 공개 페이지에서 직접 확인한 원문 문구만 인용하고, 확인 범위 밖은 ‘미확인’, 열어 봤지만 문구가 없으면 ‘문구 없음’으로 구분합니다.</p>
+        </article>
+      </div>
+
+      <div class="compare-head">
+        <h3>경쟁사 6개 항목 비교 — 공식 공개 페이지 확인 기준</h3>
+        <div class="legend" aria-label="판정 표기 규칙">
+          <span class="jbadge yes">문구 있음</span><span>직접 확인·원문 인용</span>
+          <span class="jbadge no">문구 없음</span><span>확인한 공개 페이지에 0건</span>
+          <span class="jbadge unk">미확인</span><span>확인 범위 밖</span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="rtable cmp-table" id="cmpTable">
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">StratNode <span style="font-weight:500; color:var(--faint);">stratnode.ai.kr</span></th><th scope="col">BidFactory <span style="font-weight:500; color:var(--faint);">bidfactory.co.kr</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="k k-cell" data-label="항목">파일 형식</td>
+                <td data-label="StratNode"><div class="cmp-cell"><span class="jbadge yes">문구 있음</span>
+                  <span class="q">“HWP · HWPX · PDF” / “PDF (글자 있는 문서)”</span>
+                  <span class="q">DOCX는 <b>문구 없음</b></span>
+                  <span class="src">출처: 홈 상단 배지 · 홈 “사용 방법” 2단계 · 홈 푸터 “문서 처리”</span></div></td>
+                <td data-label="BidFactory"><div class="cmp-cell"><span class="jbadge yes">문구 있음</span>
+                  <span class="q">“PDF(PPTX/DOCX/HWP 변환 업로드) 텍스트 완벽 인식”</span>
+                  <span class="q">워크플로우 “01 PPT · PDF · HTML” — 원본 직접이 아니라 <b>변환 후 업로드</b>, 워크플로우 표기에는 HWP 없음</span>
+                  <span class="src">출처: 홈 #features “CORE FEATURES” · 홈 #workflow 01</span></div></td>
+              </tr>
+              <tr>
+                <td class="k k-cell" data-label="항목">스캔 PDF 처리</td>
+                <td data-label="StratNode"><div class="cmp-cell"><span class="jbadge yes">문구 있음</span>
+                  <span class="q">“스캔 이미지로만 된 PDF는 글자를 읽을 수 없어 이유를 알려 드리고 받지 않습니다.”</span>
+                  <span class="src">출처: 홈 “사용 방법” 2단계 · 홈 푸터 “문서 처리”</span></div></td>
+                <td data-label="BidFactory"><div class="cmp-cell"><span class="jbadge no">문구 없음</span>
+                  <span class="q">스캔 PDF·OCR 관련 문구 <b>0건</b></span>
+                  <span class="src">확인한 4개 페이지: 홈 · /guide · /privacy · /terms</span></div></td>
+              </tr>
+              <tr>
+                <td class="k k-cell" data-label="항목">외부·국외 전송</td>
+                <td data-label="StratNode"><div class="cmp-cell"><span class="jbadge yes">문구 있음</span>
+                  <span class="q">“AI 분석은 해외 서버에서 — 분석을 위해 문서 내용이 미국에 있는 AI 서비스로 전송됩니다. 대외비·보안 문서는 올리지 말고 공개된 공고 문서만 사용해 주세요.”</span>
+                  <span class="q">국외 이전처: Cloudflare(미국 등) · OpenAI(미국) · Anthropic(미국) · Railway(미국) / 이전 항목 “업로드 문서에서 추출한 텍스트와 분석에 필요한 프로젝트 정보”</span>
+                  <span class="q">“국외 이전 없이는 분석 기능을 제공할 수 없습니다.”</span>
+                  <span class="src">출처: 홈 #trust · 개인정보처리방침 §3 “처리 위탁과 국외 이전”</span></div></td>
+                <td data-label="BidFactory"><div class="cmp-cell"><span class="jbadge yes">문구 있음</span>
+                  <span class="q">“사내 RAG DB 내재화 — 과거 제안서, 회사 기밀 문서는 오직 사내 Vector DB에만 저장되며 외부로 전송되지 않습니다.”</span>
+                  <span class="q">다만 외부 통신 범위: “고객사가 설정한 AI API — … 해당 작업 수행에 필요한 프롬프트와 선택된 문서 문맥” / “외부 AI 호출은 고객사가 해당 제공자를 설정하고 기능을 실행할 때 발생합니다.”</span>
+                  <span class="src">출처: 홈 #architecture · 보안 및 데이터 처리 안내 §4 “외부 통신 범위”·§5</span></div></td>
+              </tr>
+              <tr>
+                <td class="k k-cell" data-label="항목">AI 학습 사용</td>
+                <td data-label="StratNode"><div class="cmp-cell"><span class="jbadge yes">문구 있음</span>
+                  <span class="q">약관 §6-3 “회사는 이용자 자료를 AI 모델 학습에 쓰지 않습니다. 자료의 처리 위탁과 국외 이전은 개인정보처리방침에 적힌 범위에서만 이루어집니다.”</span>
+                  <span class="q">“OpenAI는 API로 받은 데이터를 모델 학습에 쓰지 않는다고, Anthropic은 … 명시적 허락 없이 모델 학습에 쓰지 않는다고 밝히고 있습니다.”</span>
+                  <span class="src">출처: 이용약관 §6 “이용자가 올리는 자료” 제3항 · 개인정보처리방침 §3</span></div></td>
+                <td data-label="BidFactory"><div class="cmp-cell"><span class="jbadge diff">문구 있음 — 표현 상이</span>
+                  <span class="q">홈: “AI 모델 호출 시 비식별화된 프롬프트만 암호화 통신하며, AI 학습에 절대 활용되지 않습니다.”</span>
+                  <span class="q">↔ 보안 및 데이터 처리 안내 §5: “API 데이터 보관·학습·국외 처리 조건은 고객사가 체결한 기업용 API 정책에 따릅니다.”</span>
+                  <span class="src">출처: 홈 #architecture · 홈 FAQ · 보안 및 데이터 처리 안내 §5</span></div></td>
+              </tr>
+              <tr>
+                <td class="k k-cell" data-label="항목">보관·파기</td>
+                <td data-label="StratNode"><div class="cmp-cell"><span class="jbadge yes">문구 있음</span>
+                  <span class="q">“업로드 문서·분석 결과: 이용자가 프로젝트를 삭제하면 원본 문서와 추출 텍스트, 분석 결과를 함께 삭제합니다. 탈퇴 시에도 모두 삭제합니다.”</span>
+                  <span class="q">“전자 파일은 복구할 수 없는 방법으로 삭제합니다.”</span>
+                  <span class="q">국외 이전처 보유: OpenAI “오남용 감시 기록 최대 30일 보관 후 삭제”, Anthropic “받은 날부터 30일 이내 삭제(이용 정책 위반 분류 요청은 최대 2년)”</span>
+                  <span class="src">출처: 개인정보처리방침 §2 “보유 기간과 파기” · §3</span></div></td>
+                <td data-label="BidFactory"><div class="cmp-cell"><span class="jbadge diff">문구 있음 — 고객사 결정</span>
+                  <span class="q">“프로젝트와 사용자 데이터의 보유기간은 고객사 내부 정책과 관계 법령에 따라 고객사가 결정합니다.”</span>
+                  <span class="q">“제품 삭제 시 데이터베이스, 파일 저장소, 백업, 로그와 비밀정보를 고객사의 파기 절차에 따라 안전하게 삭제해야 합니다.” — 자체 보관 기간 수치 없음</span>
+                  <span class="src">출처: 보안 및 데이터 처리 안내 §10 “데이터 보유·이관 및 삭제” · §2</span></div></td>
+              </tr>
+              <tr>
+                <td class="k k-cell" data-label="항목">온프레미스 여부</td>
+                <td data-label="StratNode"><div class="cmp-cell"><span class="jbadge no">문구 없음</span>
+                  <span class="q">홈·이용약관·개인정보처리방침 3개 페이지에 온프레미스·자체 설치·폐쇄망 문구 <b>0건</b></span>
+                  <span class="q">반대 근거: “설치 없이 브라우저에서 사용합니다”</span>
+                  <span class="src">출처: 홈 푸터 · 이용약관 · 개인정보처리방침</span></div></td>
+                <td data-label="BidFactory"><div class="cmp-cell"><span class="jbadge yes">문구 있음</span>
+                  <span class="q">“온프레미스 구축 — 사내 Linux 서버 또는 폐쇄망 인프라에 Docker 컨테이너 형태로 독립 설치됩니다.”</span>
+                  <span class="q">“SaaS 클라우드 형태 · 2027년 Q1 출시 예정(Coming Soon)” · “공공·금융 : Pro(온프레미스) 권장”</span>
+                  <span class="src">출처: 홈 #architecture · 홈 #pricing · 보안 및 데이터 처리 안내 “핵심 원칙”</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="cmp-note"><b>확인 범위</b> — 가입·로그인 없이 열람 가능한 공개 페이지만 확인했습니다(2026-12-27). <b>‘문구 없음’</b>은 확인한 공개 페이지를 직접 열어 봤으나 해당 문구가 없다는 뜻이며, 서비스가 그 기능을 제공하지 않는다는 증명은 아닙니다. <b>‘미확인’</b>은 확인 범위 밖입니다 — BidFactory SaaS(2027년 Q1 예정)의 보관·파기·외부 전송·AI 학습 조건과 양사 앱 내부 동작·별도 계약서 조건은 미확인입니다. 인용은 확인일 기준이며 이후 바뀔 수 있습니다.</p>
+      <div class="src-links" aria-label="확인한 공개 페이지">
+        <a href="https://stratnode.ai.kr/" target="_blank" rel="noopener">stratnode.ai.kr</a>
+        <a href="https://stratnode.ai.kr/privacy" target="_blank" rel="noopener">StratNode 개인정보처리방침</a>
+        <a href="https://stratnode.ai.kr/terms" target="_blank" rel="noopener">StratNode 이용약관</a>
+        <a href="https://bidfactory.co.kr/" target="_blank" rel="noopener">bidfactory.co.kr</a>
+        <a href="https://bidfactory.co.kr/guide" target="_blank" rel="noopener">BidFactory 도입 안내</a>
+        <a href="https://bidfactory.co.kr/privacy" target="_blank" rel="noopener">BidFactory 보안 및 데이터 처리 안내</a>
+        <a href="https://bidfactory.co.kr/terms" target="_blank" rel="noopener">BidFactory 소프트웨어 라이선스 정책</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 METRICS ================= -->
+  <section class="section" id="metrics" aria-labelledby="metrics-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-num">03 · 검증 수치</span>
+        <h2 id="metrics-title">숫자로 먼저 보여드립니다.</h2>
+        <p>측정 기준은 <strong>공개 RFP 1차 샘플(H대 · 29쪽)</strong> 1건입니다. 표본 1건 기준의 수치이며, 모든 RFP에서 같은 결과를 보장하지 않습니다.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="lbl"><i></i>요구사항 누락률</div><div class="big">0<small>%</small></div><div class="sub">16 / 16 전수 추출 · 요약표·목록·상세 헤더 3중 대조</div></div>
+        <div class="stat"><div class="lbl"><i></i>원문 근거 연결</div><div class="big">100<small>%</small></div><div class="sub">16 / 16 모두 원문 쪽·절과 산출물에 연결</div></div>
+        <div class="stat"><div class="lbl"><i></i>오탐</div><div class="big">0<small>건</small></div><div class="sub">추출 ID 16개 전부 원문 실재 · 변형 패턴 재스캔에서도 추가 없음</div></div>
+        <div class="stat warn"><div class="lbl"><i></i>배점 오기 적발</div><div class="big">2<small>건</small></div><div class="sub">비율↔점수 불일치 1 · 수행실적 4건 구간 누락 1</div></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="rtable" id="metricsTable">
+            <thead><tr><th scope="col">지표</th><th scope="col">결과</th><th scope="col">측정 방법</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td class="k" data-label="지표">요구사항 누락률</td><td class="k" data-label="결과">0% (16 / 16)</td><td data-label="측정 방법">요구사항 요약표(p.2~3) · 목록(p.3~4) · 상세 헤더(p.4~12) 3중 대조 + 전문 정규식 스캔</td><td data-label="비고">SFR 6 · PER 2 · DAR 2 · SER 2 · COR 1 · PSR 3</td></tr>
+              <tr><td class="k" data-label="지표">원문 근거 연결</td><td class="k" data-label="결과">100% (16 / 16)</td><td data-label="측정 방법">16건 모두 원문 쪽·절과 산출물(원문 그대로)에 연결 · 정의·세부내용·산출정보 3필드 존재</td><td data-label="비고">산출물 문서명 기준 중복 제외 15종</td></tr>
+              <tr><td class="k" data-label="지표">오탐</td><td class="k" data-label="결과">0건</td><td data-label="측정 방법">추출 ID 16개 전부 원문 실재 · 변형 패턴 재스캔에서도 추가 ID 없음</td><td data-label="비고">3중 대조 ID 집합 완전 일치</td></tr>
+              <tr><td class="k" data-label="지표">배점 오기 적발</td><td class="k" data-label="결과">2건</td><td data-label="측정 방법">배점표 합계·비율 검산(p.25~26)</td><td data-label="비고">경영상태 비율↔점수 불일치 1 · 수행실적 4건 구간 누락 1</td></tr>
+              <tr><td class="k" data-label="지표">위험 조건 탐지</td><td class="k" data-label="결과">34건</td><td data-label="측정 방법">표제어 4개 + 대체 표현 세트 전수 스캔 · 원문 쪽·절·발췌 수록</td><td data-label="비고">입찰 무효 1 · 부적격·협상배제 5 · 점수 영향 3 · 자격 제한 7 · 기한·형식 18</td></tr>
+              <tr><td class="k" data-label="지표">배점표 합계 검산</td><td class="k" data-label="결과">통과</td><td data-label="측정 방법">기술 90(정량 15 + 정성 75) + 가격 10 = 100 · 협상적격 85% = 76.5점</td><td data-label="비고">원문 표기와 일치</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="metrics-foot">
+        <b>함께 확인한 것</b> — 발주처 확인 필요 <b>7건</b>(요구사항 3 · 배점표 2 · 공통 2) · 공통 적용 조항 <b>13건</b> · 검증 파일 <b>7개</b>(PDF 3 · HWP 4, 원문 추출 정상·SHA-256 일치).<br>
+        <b>다음 샘플</b> — 공개 RFP 2차(112쪽) · 3차(93쪽) 샘플은 같은 기준으로 검증한 뒤 순차 공개 예정입니다. 측정 기준은 공개 RFP 1차 샘플(H대 · 29쪽) 1건이며, 입찰 결과를 보장하지 않습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 PILOT ================= -->
+  <section class="section soft" id="pilot" aria-labelledby="pilot-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-num">04 · 이용 흐름 &amp; 파일럿 문의</span>
+        <h2 id="pilot-title">업로드부터 대응표 수령까지, 3단계.</h2>
+        <p>파일럿은 <strong>건당 유료</strong>로 진행합니다. 이 사이트에는 결제 버튼이 없고, 문의는 이메일로만 받습니다.</p>
+      </div>
+
+      <div class="steps3">
+        <article class="step3">
+          <span class="n">01</span>
+          <h3>업로드</h3>
+          <p>검수할 RFP 원문(PDF·HWP)을 이메일로 보내 주십시오. 문서 쪽수와 요구사항 규모를 확인해 범위와 견적을 먼저 안내드립니다.</p>
+        </article>
+        <article class="step3">
+          <span class="n">02</span>
+          <h3>1차 자동 검수 + 사람 교차 확인</h3>
+          <p>요구사항 ID 전수 추출, 위험 조건 탐지, 배점표 검산을 자동으로 1차 수행하고, 그 결과를 사람이 원문과 교차 확인합니다.</p>
+        </article>
+        <article class="step3">
+          <span class="n">03</span>
+          <h3>원문 근거 대응표 수령</h3>
+          <p>요구사항 대응표(쪽·절·핵심·산출물·실격/감점·발주처 확인 필요), 위험 조건 체크리스트, 배점표 검산 결과를 받습니다.</p>
+        </article>
+      </div>
+
+      <div class="pilot-cta">
+        <div>
+          <h3>건당 파일럿으로 먼저 확인해 보세요.</h3>
+          <p>유료 파일럿은 건당으로 진행합니다. <strong>사이트에서는 결제하지 않으며</strong>, 문의 메일을 보내 주시면 문서 규모를 확인한 뒤 범위와 견적을 답장드립니다.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-em" href="mailto:dohini@naver.com?subject=BidGuard%20%ED%8C%8C%EC%9D%BC%EB%9F%BF%20%EB%AC%B8%EC%9D%98&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20BidGuard%20%ED%8C%8C%EC%9D%BC%EB%9F%BF%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20RFP%20%EB%AC%B8%EC%84%9C%3A%20(%EC%B2%A8%EB%B6%80%20%EB%98%90%EB%8A%94%20%EB%AC%B8%EB%8F%84%29%0A-%20%EC%AA%BD%EC%88%98%3A%20%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20">
+            이메일로 문의하기
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <button class="btn btn-outline-light copied-reset" id="copyEmail" type="button" data-email="dohini@naver.com">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.8A1.3 1.3 0 009.2 2.5H3.8A1.3 1.3 0 002.5 3.8v5.4a1.3 1.3 0 001.3 1.3h1.7"/></svg>
+            <span class="label">이메일 복사</span>
+          </button>
+          <div class="cta-mail">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.5 4.5L8 8.5l5.5-4"/></svg>
+            dohini@naver.com
+          </div>
+          <div class="cta-small">결제 버튼 없음 · 문의는 이메일로만 받습니다</div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6.2v4.4M10 13.6v.2"/></svg>
+        <div><b>BidGuard(비즈가드)는 내부 검토 보조 도구이며, 최종 판단·제출 책임은 클라이언트 담당자에게 있습니다.</b> 이 페이지의 수치와 샘플은 공개 RFP 1차 샘플(H대 · 29쪽) 기준이며, 입찰 결과를 보장하지 않습니다. 수익·합격을 약속하지 않습니다.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="#top" aria-label="BidGuard 홈">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5 4.5 7v8.2c0 6.6 4.6 11.6 11.5 14.3 6.9-2.7 11.5-7.7 11.5-14.3V7L16 2.5Z" fill="#10B981"/><path d="M10.6 16.1l3.6 3.6 7.2-7.4" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>BidGuard</span>
+        <span class="brand-ko">비즈가드</span>
+      </a>
+      <p class="footer-note">공공 RFP의 요구사항·위험 조건·배점 오기를 원문 쪽수 근거와 함께 1차 검수하는 내부 검토 보조 도구.</p>
+    </div>
+    <div>
+      <div class="footer-h">바로가기</div>
+      <nav class="footer-nav" aria-label="푸터 메뉴">
+        <a href="#sample">실제 검증 샘플</a>
+        <a href="#security">보안·비교</a>
+        <a href="#metrics">검증 수치</a>
+        <a href="#pilot">파일럿 문의</a>
+      </nav>
+    </div>
+    <div>
+      <div class="footer-h">문의·링크</div>
+      <div class="footer-contact">
+        <a href="mailto:dohini@naver.com">dohini@naver.com</a>
+        <a href="https://github.com/dohini-lab/bidguard" target="_blank" rel="noopener">github.com/dohini-lab/bidguard</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-base">
+    <span>© 2026 BidGuard (비즈가드)</span>
+    <span>공개 RFP 1차 샘플(H대 · 29쪽) 기준 · 최종 판단·제출 책임은 클라이언트 담당자에게 있습니다</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 요구사항 데이터 (pilot-hongik-matrix-v2.md 그대로) ---------- */
+  var REQS = [
+    {id:"SFR-001", cat:"SFR", catName:"기능", page:"p.4 · Ⅱ-2(기능)", core:"로그인·회원가입 없는 공개형 챗봇 · H대 홈페이지 임베드 위젯(말풍선 클릭→대화창)+필요시 별도 URL · 설치 없는 반응형(PC·태블릿·모바일) · 창을 닫으면 대화 미유지 · 확장가능 구조 · H대 전용 브랜딩", out:"서비스 구성도, 서비스 제공 계획서", risk:"없음", check:"없음"},
+    {id:"SFR-002", cat:"SFR", catName:"기능", page:"pp.4~5 · Ⅱ-2(기능)", core:"ChatGPT 유사 채팅 UI · 세션 내 맥락 유지·세션 종료 후 맥락 미유지 · 구체 질의 즉시 응답 · 의도·맥락 파악·되묻기 · 관련 추천 질문 제시", out:"기능 설명서", risk:"없음", check:"있음 — 명칭 불일치: 목록 p.3 “학사, 입시, 행정 안내 AI Chat” ↔ 상세 p.4 “학사, 입시, 행정, 연구, 산학 안내 AI Chat”"},
+    {id:"SFR-003", cat:"SFR", catName:"기능", page:"p.5 · Ⅱ-2(기능)", core:"발주처 등록 자료 RAG 근거 답변 · 출처(문서명·페이지 등) 제시·원문 추적(미리보기·이동) · 표·이미지 비정형 정보 인식 · 장소 질의 시 지도·위치 정보(외부 지도 연동은 예외) · 다문서 통합", out:"기능 설명서", risk:"없음", check:"없음"},
+    {id:"SFR-004", cat:"SFR", catName:"기능", page:"p.6 · Ⅱ-2(기능)", core:"근거 없는 질의에 사실 임의 생성 금지·팩트 정합성 검증 · 확인 어려움 안내 후 담당 부서·문의처(전화·링크)로 유도 · 운영자가 문의처 등록·수정", out:"기능 설명서", risk:"없음", check:"없음"},
+    {id:"SFR-005", cat:"SFR", catName:"기능", page:"p.6 · Ⅱ-2(기능)", core:"질의 언어 자동 인식·동일 언어 답변 · 한국어·영어 및 베트남어·중국어·일본어 등 지원 · 다국어에서도 지식베이스 근거·정확성 유지 · 운영자 우선 지원 언어 지정", out:"기능 설명서", risk:"없음", check:"없음"},
+    {id:"SFR-006", cat:"SFR", catName:"기능", page:"pp.6~7 · Ⅱ-2(기능)", core:"코딩 없이 지식베이스(PDF, HWP 등) 업로드·갱신·삭제 · 행동 지침 설정 · AI 모델 선정·구성(국산 LLM 포함 가능)·사용자에 모델 선택 비노출 · 사용 현황 통계(토큰·질의 수·이용 추이·질의 유형, 집계) · 질의응답 문서 저장", out:"관리자(운영자) 기능 설명서", risk:"없음", check:"없음"},
+    {id:"PER-001", cat:"PER", catName:"성능", page:"p.7 · Ⅱ-2(성능)", core:"화면 조회·질의 평균 3초 이내 · AI 생성 중 진행 상태 표시 · 동시접속·대량 처리 시 기준 미적용 · 입력 오류 안내·서버 설정·세션 정보 비노출", out:"성능 점검 결과서", risk:"없음", check:"없음"},
+    {id:"PER-002", cat:"PER", catName:"성능", page:"pp.7~8 · Ⅱ-2(성능)", core:"웹 세션 동시접속 최소 500명 · LLM 동시 질의 처리량·TPS 목표 제시·기술 증명 · 첫 답변 평균 3~5초 · 연중 무중단 가용성 · 상시 모니터링 · 대기열(Queue) 관리 시스템 필수 · OOM·다운 방지", out:"성능 점검 결과서, 서비스 가용성 관련 자료", risk:"없음 — 원문에서 “필수”가 쓰인 유일한 곳(대기열 관리 시스템)이며, 실격·감점 조항은 별도 없음", check:"없음"},
+    {id:"DAR-001", cat:"DAR", catName:"데이터", page:"pp.8~9 · Ⅱ-2(데이터)", core:"개인정보 수집 안 원칙·최소 데이터 · 세션 종료 시 대화 미유지·개인 식별 정보 비연계 · AI 모델 학습 미사용 · 통계는 비식별 집계 · 저장·전송 암호화 · 목적 외 활용 통제", out:"데이터 보호 방안", risk:"없음", check:"없음"},
+    {id:"DAR-002", cat:"DAR", catName:"데이터", page:"p.9 · Ⅱ-2(데이터)", core:"보존기간·보존 기준 명확화 · 관련 법령·대학 정책 준수 · 부득이 처리되는 데이터는 목적 달성 후 지체없이 파기", out:"데이터 보존/파기 방안", risk:"없음", check:"있음 — 준수 대상인 “대학의 정책” 문서가 RFP에 미첨부"},
+    {id:"SER-001", cat:"SER", catName:"보안", page:"pp.9~10 · Ⅱ-2(보안)", core:"SSL 등 암호화 · 물리·관리·기술적 보안대책 · 운영자 콘솔 접근 통제 · 세션·IP 단위 질의 수 상한·쿨다운 · 봇 의심 트래픽 제한 · 입력 길이(토큰) 상한·프롬프트 인젝션 차단 · 경고→속도 제한→세션 일시 차단", out:"보안 관리 방안", risk:"없음", check:"없음"},
+    {id:"SER-002", cat:"SER", catName:"보안", page:"p.10 · Ⅱ-2(보안)", core:"폭력·혐오·성적 콘텐츠 필터 내장 · 미성년자(예비 신입생) 고려 · 교육기관에 맞는 윤리·안전 응답 · 목적 외·부적절 요청 정중히 거절", out:"AI 안전성 및 윤리성 확보 방안", risk:"없음", check:"없음"},
+    {id:"COR-001", cat:"COR", catName:"제약", page:"pp.10~11 · Ⅱ-2(제약)", core:"플러그인 설치 없이 웹 이용 · PC·태블릿·스마트폰·주요 브라우저 호환 · 접근성 고려 · 제3자 저작권·지식재산권 침해 금지·분쟁 책임 사업자 부담 · 개인정보보호법 등 관련 법령 준수", out:"해당 사항 없음(원문)", risk:"없음", check:"없음"},
+    {id:"PSR-001", cat:"PSR", catName:"프로젝트 지원", page:"p.11 · Ⅱ-2(프로젝트 지원)", core:"계약 후 서비스 개시까지 구축·설정 일정 제시 · 전용 화면·홈 임베드 위젯·지식베이스 초기 구축·운영자 콘솔 설정 · 설정·자료 학습 대행 · 기일 내 테스트 환경·자료 제공·결함 보완 · 일정 변경 협의", out:"도입/설정 일정 계획, 테스트 지원 자료", risk:"없음", check:"있음 — “계약체결 후 정해진 기일 이내”의 구체 기일·범위가 RFP에 미명시"},
+    {id:"PSR-002", cat:"PSR", catName:"프로젝트 지원", page:"p.11 · Ⅱ-2(프로젝트 지원)", core:"기술지원 체계(지원 범위·기간·방법·채널·비상 연락) · 문의·장애 신속 대응 · 장애 복구·백업·복구 방안 · 조치 완료 후 처리 기록 관리", out:"기술지원 및 장애 대응 계획서", risk:"없음", check:"없음"},
+    {id:"PSR-003", cat:"PSR", catName:"프로젝트 지원", page:"p.12 · Ⅱ-2(프로젝트 지원)", core:"서비스 기간 SW 유지보수·기능 업데이트 · 지식베이스 자료 갱신 시 답변 반영 지원 · 오류 신속 조치 · 사용자/운영자 매뉴얼 제공", out:"유지관리 방안, 사용자/운영자 매뉴얼", risk:"없음", check:"없음"}
+  ];
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function riskCell(r){
+    if(r.risk === "없음") return '<span class="none">없음</span>';
+    if(r.id === "PER-002") return '<span class="none">없음</span><span class="cell-note">원문에서 “필수”가 쓰인 유일한 곳(대기열 관리 시스템) · 실격·감점 조항은 별도 없음</span>';
+    return esc(r.risk);
+  }
+  function checkCell(r){
+    if(r.check === "없음") return '<span class="none">없음</span>';
+    var t = r.check.replace(/^있음 — /,"");
+    return '<span class="flag-yes">있음</span><span class="cell-note">' + esc(t) + '</span>';
+  }
+
+  var tbody = document.getElementById("reqBody");
+  var countEl = document.getElementById("reqCount");
+  var searchEl = document.getElementById("reqSearch");
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#reqChips .chip"));
+  var state = { cat:"ALL", q:"", checked:{} };
+
+  function haystack(r){
+    return [r.id, r.cat, r.catName, r.page, r.core, r.out, r.risk, r.check].join(" ").toLowerCase();
+  }
+
+  function render(){
+    var q = state.q.trim().toLowerCase();
+    var rows = REQS.filter(function(r){
+      if(state.cat !== "ALL" && r.cat !== state.cat) return false;
+      if(q && haystack(r).indexOf(q) === -1) return false;
+      return true;
+    });
+    var html = rows.map(function(r){
+      var isChecked = state.checked[r.id] ? " checked" : "";
+      return '<tr data-id="' + r.id + '">' +
+        '<td data-label="ID"><div class="id-wrap"><span class="id-pill">' + esc(r.id) + '</span><span class="cat-tag">' + esc(r.catName) + '</span></div></td>' +
+        '<td data-label="쪽·절" class="col-page">' + esc(r.page) + '</td>' +
+        '<td data-label="핵심" class="core">' + esc(r.core) + '</td>' +
+        '<td data-label="산출물" class="out">' + esc(r.out) + '</td>' +
+        '<td data-label="실격·감점">' + riskCell(r) + '</td>' +
+        '<td data-label="발주처 확인">' + checkCell(r) + '</td>' +
+        '<td data-label="대응 체크" class="cell-chk"><input type="checkbox" class="chk" aria-label="' + esc(r.id) + ' 대응 체크"' + isChecked + '></td>' +
+      '</tr>';
+    }).join("");
+    if(!rows.length){
+      html = '<tr class="empty-row"><td colspan="7">조건에 맞는 요구사항이 없습니다. 검색어나 분류를 바꿔 보세요.</td></tr>';
+    }
+    tbody.innerHTML = html;
+    var filtered = (state.cat !== "ALL" || q) ? true : false;
+    countEl.innerHTML = filtered
+      ? '전체 <b>' + REQS.length + '건</b> 중 <b>' + rows.length + '건</b> 표시'
+      : '전체 <b>' + REQS.length + '건</b> 표시 · 누락 0 · 오탐 0';
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      state.cat = c.getAttribute("data-cat");
+      chips.forEach(function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+      render();
+    });
+  });
+  searchEl.addEventListener("input", function(){ state.q = searchEl.value; render(); });
+  tbody.addEventListener("change", function(e){
+    var t = e.target;
+    if(t && t.classList && t.classList.contains("chk")){
+      var tr = t.closest("tr");
+      var id = tr && tr.getAttribute("data-id");
+      if(!id) return;
+      if(t.checked) state.checked[id] = true; else delete state.checked[id];
+    }
+  });
+  render();
+
+  /* ---------- 탭 ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab){
+    tabs.forEach(function(t){
+      var sel = (t === tab);
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+      t.tabIndex = sel ? 0 : -1;
+      var p = document.getElementById(t.getAttribute("aria-controls"));
+      if(p) p.hidden = !sel;
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ selectTab(t); });
+    t.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight" || e.key === "ArrowLeft"){
+        e.preventDefault();
+        var n = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[n].focus();
+        selectTab(tabs[n]);
+      } else if(e.key === "Home"){ e.preventDefault(); tabs[0].focus(); selectTab(tabs[0]); }
+      else if(e.key === "End"){ e.preventDefault(); tabs[tabs.length-1].focus(); selectTab(tabs[tabs.length-1]); }
+    });
+  });
+
+  /* ---------- 모바일 메뉴 ---------- */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("nav");
+  if(toggle && nav){
+    toggle.addEventListener("click", function(){
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    });
+    nav.addEventListener("click", function(e){
+      if(e.target && e.target.tagName === "A"){
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- 이메일 복사 ---------- */
+  var copyBtn = document.getElementById("copyEmail");
+  if(copyBtn){
+    var copyLabel = copyBtn.querySelector(".label");
+    var copyTimer = null;
+    copyBtn.addEventListener("click", function(){
+      var email = copyBtn.getAttribute("data-email") || "dohini@naver.com";
+      function done(ok){
+        copyLabel.textContent = ok ? "복사됨 ✓" : "복사 실패 — 길게 눌러 복사";
+        copyBtn.classList.toggle("copied", !!ok);
+        if(copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function(){
+          copyLabel.textContent = "이메일 복사";
+          copyBtn.classList.remove("copied");
+        }, 2200);
+      }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = email; ta.setAttribute("readonly","");
+        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch(err){ ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(email).then(function(){ done(true); }, function(){ fallback(); });
+      } else { fallback(); }
+    });
+  }
+
+  /* ---------- 스크롤 스파이 ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs = navLinks.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if("IntersectionObserver" in window && secs.length){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id && !a.classList.contains("nav-cta"));
+          });
+        }
+      });
+    }, { rootMargin:"-45% 0px -50% 0px", threshold:0 });
+    secs.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
