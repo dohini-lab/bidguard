@@ -336,16 +336,37 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
 .step3 h3{font-size:16px; font-weight:800; letter-spacing:-.02em; margin-bottom:7px; color:var(--ink); line-height:1.4;}
 .step3 p{font-size:13.2px; line-height:1.7; color:var(--body);}
 .step3 .arrow{position:absolute; right:-11px; top:50%; width:20px; height:20px; color:var(--faint); transform:translateY(-50%); z-index:1; background:var(--bg-soft); border-radius:50%; display:none;}
-.pilot-cta{position:relative; overflow:hidden; border-radius:20px; background:var(--ink); color:#fff; padding:38px 36px; display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center;}
+.pilot-cta{position:relative; overflow:hidden; border-radius:20px; background:var(--ink); color:#fff; padding:38px 36px; display:grid; grid-template-columns:.92fr 1.08fr; gap:34px; align-items:start;}
 .pilot-cta::before{content:""; position:absolute; right:-120px; top:-140px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(16,185,129,.28), transparent 65%); pointer-events:none;}
 .pilot-cta h3{font-size:clamp(1.35rem, 2.3vw, 1.7rem); font-weight:800; letter-spacing:-.03em; line-height:1.35; margin-bottom:10px;}
-.pilot-cta p{font-size:14.5px; line-height:1.75; color:#CBD5E1; max-width:520px;}
-.pilot-cta p strong{color:#fff; font-weight:600;}
-.cta-actions{display:flex; flex-direction:column; gap:10px; position:relative;}
-.cta-actions .btn{width:100%;}
-.cta-mail{display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; color:#94A3B8; margin-top:2px; font-variant-numeric:tabular-nums; letter-spacing:.01em;}
-.cta-mail svg{width:14px; height:14px;}
-.cta-small{font-size:12px; color:#94A3B8; text-align:center; line-height:1.5;}
+.pilot-cta .cta-copy p{font-size:14.5px; line-height:1.75; color:#CBD5E1; max-width:520px;}
+.pilot-cta .cta-copy p strong{color:#fff; font-weight:600;}
+.cta-copy{padding-top:4px;}
+.cta-actions{position:relative; min-width:0;}
+.inquiry-form{display:flex; flex-direction:column; gap:13px;}
+.inquiry-form[hidden]{display:none;}
+.field{display:flex; flex-direction:column; gap:6px; min-width:0;}
+.field label{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:#CBD5E1; line-height:1.4;}
+.field .tag{display:inline-flex; align-items:center; font-size:10.5px; font-weight:700; letter-spacing:.03em; padding:1px 6px; border-radius:5px; line-height:1.5;}
+.field .tag.req{color:#6EE7B7; background:rgba(16,185,129,.16); border:1px solid rgba(16,185,129,.42);}
+.field .tag.opt{color:#94A3B8; background:rgba(148,163,184,.1); border:1px solid rgba(148,163,184,.28);}
+.field input, .field textarea{width:100%; min-width:0; background:rgba(255,255,255,.06); border:1px solid rgba(226,232,240,.22); border-radius:10px; padding:12px 14px; color:#fff; font:inherit; font-size:15px; line-height:1.5; outline:none; transition:border-color .15s, box-shadow .15s, background .15s;}
+.field textarea{resize:vertical; min-height:96px;}
+.field input::placeholder, .field textarea::placeholder{color:#94A3B8; opacity:1;}
+.field input:focus, .field textarea:focus{border-color:var(--em); background:rgba(255,255,255,.09); box-shadow:0 0 0 3px rgba(16,185,129,.26);}
+.form-submit{width:100%; margin-top:2px; font-weight:700;}
+.form-note{font-size:12px; color:#94A3B8; text-align:center; line-height:1.55;}
+.inquiry-done{display:flex; flex-direction:column; gap:14px; border:1px solid rgba(16,185,129,.42); border-radius:14px; background:rgba(16,185,129,.08); padding:18px;}
+.inquiry-done[hidden]{display:none;}
+.done-head{display:flex; align-items:center; gap:10px; font-size:15.5px; font-weight:700; color:#fff; line-height:1.4;}
+.done-head .ok{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--em); color:#052E22; flex:none;}
+.done-head .ok svg{width:14px; height:14px;}
+.done-summary{margin:0; padding:14px 15px; border-radius:10px; background:rgba(15,23,42,.55); border:1px solid rgba(226,232,240,.16); color:#E2E8F0; font-family:inherit; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; max-height:220px; overflow-y:auto; -webkit-user-select:text; user-select:text;}
+.done-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.done-actions .btn{flex:1 1 180px; width:auto;}
+.link-btn{appearance:none; background:none; border:0; padding:8px 6px; color:#CBD5E1; font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
+.link-btn:hover{color:#fff;}
+.done-note{font-size:12.3px; color:#CBD5E1; line-height:1.6; margin:0;}
 .disclaimer{margin-top:22px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft); font-size:12.8px; color:var(--body); line-height:1.7; display:flex; gap:10px;}
 .disclaimer svg{width:16px; height:16px; color:var(--muted); flex:none; margin-top:3px;}
 .disclaimer b{color:var(--ink);}
@@ -432,6 +453,7 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
 }
 @media (max-width: 640px){
   .container{padding:0 18px;}
+  .cta-copy{padding-top:0;}
   .hero h1{letter-spacing:-.045em;}
   .lede{font-size:1.02rem;}
   .hero-actions .btn{flex:1 1 100%;}
@@ -446,7 +468,8 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
   .search{max-width:none; flex:0 0 auto;}
   .panel-list .val{font-size:14px;}
   .vspot-item{font-size:12px;}
-  .pilot-cta{padding:24px 18px;}
+  .pilot-cta{padding:24px 18px; gap:22px;}
+  .field input, .field textarea{font-size:16px;}
   .sp-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
   .score-body{padding:14px 14px 16px;}
   .score-head{padding:16px 16px 12px;}
@@ -497,7 +520,7 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
           </a>
           <a class="btn btn-ghost" href="#pilot">건당 파일럿 문의</a>
         </div>
-        <p class="hero-note"><span>공개 RFP 1차 샘플(H대 · 29쪽) 기준</span><span>결제 버튼 없음</span><span>문의는 이메일로</span></p>
+        <p class="hero-note"><span>공개 RFP 1차 샘플(H대 · 29쪽) 기준</span><span>결제 버튼 없음</span><span>문의는 아래 신청 폼으로</span></p>
       </div>
 
       <aside class="hero-panel" aria-label="H대 공개 RFP 검수 요약">
@@ -1002,14 +1025,14 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
       <div class="sec-head">
         <span class="sec-num">04 · 이용 흐름 &amp; 파일럿 문의</span>
         <h2 id="pilot-title">업로드부터 대응표 수령까지, 3단계.</h2>
-        <p>파일럿은 <strong>건당 유료</strong>로 진행합니다. 이 사이트에는 결제 버튼이 없고, 문의는 이메일로만 받습니다.</p>
+        <p>파일럿은 <strong>건당 유료</strong>로 진행합니다. 이 사이트에는 결제 버튼이 없고, 문의는 아래 신청 폼으로 받습니다.</p>
       </div>
 
       <div class="steps3">
         <article class="step3">
           <span class="n">01</span>
           <h3>업로드</h3>
-          <p>검수할 RFP 원문(PDF·HWP)을 이메일로 보내 주십시오. 문서 쪽수와 요구사항 규모를 확인해 범위와 견적을 먼저 안내드립니다.</p>
+          <p>검수할 공개 공고 링크나 요청 내용을 아래 신청 폼에 남겨 주십시오. 문서 쪽수와 요구사항 규모를 확인해 범위와 견적을 먼저 안내드립니다.</p>
         </article>
         <article class="step3">
           <span class="n">02</span>
@@ -1023,25 +1046,46 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
         </article>
       </div>
 
-      <div class="pilot-cta">
-        <div>
+      <div class="pilot-cta" id="contact">
+        <div class="cta-copy">
           <h3>건당 파일럿으로 먼저 확인해 보세요.</h3>
-          <p>유료 파일럿은 건당으로 진행합니다. <strong>사이트에서는 결제하지 않으며</strong>, 문의 메일을 보내 주시면 문서 규모를 확인한 뒤 범위와 견적을 답장드립니다.</p>
+          <p>유료 파일럿은 건당으로 진행합니다. <strong>사이트에서는 결제하지 않으며</strong>, 아래 신청 폼에 내용을 정리해 주시면 문서 규모를 확인한 뒤 범위와 견적을 안내드립니다.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-em" href="mailto:dohini@naver.com?subject=BidGuard%20%ED%8C%8C%EC%9D%BC%EB%9F%BF%20%EB%AC%B8%EC%9D%98&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20BidGuard%20%ED%8C%8C%EC%9D%BC%EB%9F%BF%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20RFP%20%EB%AC%B8%EC%84%9C%3A%20(%EC%B2%A8%EB%B6%80%20%EB%98%90%EB%8A%94%20%EB%AC%B8%EB%8F%84%29%0A-%20%EC%AA%BD%EC%88%98%3A%20%0A-%20%ED%9D%AC%EB%A7%9D%20%EC%9D%BC%EC%A0%95%3A%20">
-            이메일로 문의하기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-          </a>
-          <button class="btn btn-outline-light copied-reset" id="copyEmail" type="button" data-email="dohini@naver.com">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.8A1.3 1.3 0 009.2 2.5H3.8A1.3 1.3 0 002.5 3.8v5.4a1.3 1.3 0 001.3 1.3h1.7"/></svg>
-            <span class="label">이메일 복사</span>
-          </button>
-          <div class="cta-mail">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.6"/><path d="M2.5 4.5L8 8.5l5.5-4"/></svg>
-            dohini@naver.com
+          <form class="inquiry-form" id="inquiryForm" aria-labelledby="pilot-title">
+            <div class="field">
+              <label for="inqOrg">회사/기관명 <span class="tag req">필수</span></label>
+              <input id="inqOrg" name="org" type="text" required maxlength="120" autocomplete="organization" placeholder="예: ○○대학교 산학협력단">
+            </div>
+            <div class="field">
+              <label for="inqEmail">담당자 이메일 <span class="tag req">필수</span></label>
+              <input id="inqEmail" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="답변받을 이메일 주소">
+            </div>
+            <div class="field">
+              <label for="inqDetail">검수할 공개 공고 링크 또는 요청 내용 <span class="tag opt">선택</span></label>
+              <textarea id="inqDetail" name="detail" rows="3" maxlength="1000" placeholder="공개 공고 URL 또는 검수 요청 내용을 적어 주세요"></textarea>
+            </div>
+            <button class="btn btn-em form-submit" type="submit">
+              파일럿 문의 내용 정리하기
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+            <div class="form-note">결제 버튼 없음 · 현재 시범 운영 단계로 자동 전송되지 않습니다</div>
+          </form>
+          <div class="inquiry-done" id="inquiryDone" hidden>
+            <div class="done-head">
+              <span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span>
+              <span id="inquiryDoneTitle" tabindex="-1">문의 내용을 정리했습니다.</span>
+            </div>
+            <pre class="done-summary" id="inquirySummary" tabindex="0" aria-label="자동 정리된 문의 요약"></pre>
+            <div class="done-actions">
+              <button class="btn btn-em" id="copyInquiry" type="button">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.8A1.3 1.3 0 009.2 2.5H3.8A1.3 1.3 0 002.5 3.8v5.4a1.3 1.3 0 001.3 1.3h1.7"/></svg>
+                <span class="label">문의 내용 복사</span>
+              </button>
+              <button class="link-btn" id="editInquiry" type="button">내용 수정</button>
+            </div>
+            <p class="done-note">현재 시범 운영 단계로 공식 메일함(도메인) 연결 전입니다. 위 내용을 복사해 안내받은 채널로 전달해 주세요.</p>
           </div>
-          <div class="cta-small">결제 버튼 없음 · 문의는 이메일로만 받습니다</div>
         </div>
       </div>
 
@@ -1075,7 +1119,7 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
     <div>
       <div class="footer-h">문의·링크</div>
       <div class="footer-contact">
-        <a href="mailto:dohini@naver.com">dohini@naver.com</a>
+        <a href="#pilot">파일럿 문의</a>
         <a href="https://github.com/dohini-lab/bidguard" target="_blank" rel="noopener">github.com/dohini-lab/bidguard</a>
       </div>
     </div>
@@ -1223,36 +1267,84 @@ mark{background:linear-gradient(transparent 45%, rgba(16,185,129,.3) 45%); color
     });
   }
 
-  /* ---------- 이메일 복사 ---------- */
-  var copyBtn = document.getElementById("copyEmail");
-  if(copyBtn){
-    var copyLabel = copyBtn.querySelector(".label");
-    var copyTimer = null;
-    copyBtn.addEventListener("click", function(){
-      var email = copyBtn.getAttribute("data-email") || "dohini@naver.com";
-      function done(ok){
-        copyLabel.textContent = ok ? "복사됨 ✓" : "복사 실패 — 길게 눌러 복사";
-        copyBtn.classList.toggle("copied", !!ok);
-        if(copyTimer) clearTimeout(copyTimer);
-        copyTimer = setTimeout(function(){
-          copyLabel.textContent = "이메일 복사";
-          copyBtn.classList.remove("copied");
-        }, 2200);
+  /* ---------- 파일럿 문의 폼 (서버 전송 없음 · 내용 정리 + 복사) ---------- */
+  var form = document.getElementById("inquiryForm");
+  var donePanel = document.getElementById("inquiryDone");
+  var orgEl = document.getElementById("inqOrg");
+  var emailEl = document.getElementById("inqEmail");
+  var detailEl = document.getElementById("inqDetail");
+  var summaryEl = document.getElementById("inquirySummary");
+  var doneTitle = document.getElementById("inquiryDoneTitle");
+  var copyInqBtn = document.getElementById("copyInquiry");
+  var copyInqLabel = copyInqBtn ? copyInqBtn.querySelector(".label") : null;
+  var editBtn = document.getElementById("editInquiry");
+  var copyTimer = null;
+
+  function copyText(text, done){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(err){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+  }
+
+  if(form && donePanel){
+    orgEl.addEventListener("input", function(){ orgEl.setCustomValidity(""); });
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var org = orgEl.value.trim();
+      var email = emailEl.value.trim();
+      var detail = detailEl.value.trim();
+      orgEl.value = org; emailEl.value = email; detailEl.value = detail;
+      if(!org){
+        orgEl.setCustomValidity("회사/기관명을 입력해 주세요.");
+        orgEl.reportValidity();
+        return;
       }
-      function fallback(){
-        var ta = document.createElement("textarea");
-        ta.value = email; ta.setAttribute("readonly","");
-        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px";
-        document.body.appendChild(ta); ta.select();
-        var ok = false;
-        try { ok = document.execCommand("copy"); } catch(err){ ok = false; }
-        document.body.removeChild(ta);
-        done(ok);
+      orgEl.setCustomValidity("");
+      if(!email || !emailEl.checkValidity()){
+        emailEl.reportValidity();
+        return;
       }
-      if(navigator.clipboard && window.isSecureContext){
-        navigator.clipboard.writeText(email).then(function(){ done(true); }, function(){ fallback(); });
-      } else { fallback(); }
+      var lines = [
+        "[BidGuard(비즈가드) 파일럿 문의]",
+        "- 회사/기관명: " + org,
+        "- 담당자 이메일: " + email,
+        "- 검수할 공개 공고 링크 또는 요청 내용: " + (detail || "미입력")
+      ];
+      summaryEl.textContent = lines.join("\n");
+      form.hidden = true;
+      donePanel.hidden = false;
+      if(doneTitle) doneTitle.focus();
     });
+    if(copyInqBtn){
+      copyInqBtn.addEventListener("click", function(){
+        copyText(summaryEl.textContent, function(ok){
+          copyInqLabel.textContent = ok ? "복사됨 ✓" : "복사 실패 — 요약을 길게 눌러 선택해 복사";
+          copyInqBtn.classList.toggle("copied", !!ok);
+          if(copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(function(){
+            copyInqLabel.textContent = "문의 내용 복사";
+            copyInqBtn.classList.remove("copied");
+          }, 2200);
+        });
+      });
+    }
+    if(editBtn){
+      editBtn.addEventListener("click", function(){
+        donePanel.hidden = true;
+        form.hidden = false;
+        orgEl.focus();
+      });
+    }
   }
 
   /* ---------- 스크롤 스파이 ---------- */
