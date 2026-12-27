@@ -89,9 +89,9 @@ section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 16px);}
 .lede{font-size:1.12rem; line-height:1.72; color:var(--body); max-width:560px;}
 .lede strong{color:var(--ink); font-weight:700;}
 .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px;}
-.hero-note{display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:18px; font-size:13px; color:var(--muted);}
-.hero-note span{display:inline-flex; align-items:center; gap:14px;}
-.hero-note span + span::before{content:"·"; color:var(--faint); margin-right:0;}
+.hero-note{display:flex; flex-wrap:wrap; gap:4px 0; margin-top:18px; font-size:13px; color:var(--muted);}
+.hero-note span{display:inline-flex; align-items:center;}
+.hero-note span:not(:last-child)::after{content:"·"; color:var(--faint); margin:0 9px;}
 
 .hero-panel{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-md); padding:22px 22px 18px; position:relative; overflow:hidden;}
 .hero-panel::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, var(--ink), var(--em));}
@@ -116,9 +116,9 @@ section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 16px);}
 .sec-head h2{font-size:clamp(1.65rem, 2.9vw, 2.3rem); letter-spacing:-.035em; line-height:1.28; font-weight:800; margin:12px 0 14px;}
 .sec-head p{color:var(--body); font-size:1.02rem; line-height:1.72;}
 .sec-head p strong{color:var(--ink); font-weight:700;}
-.meta-line{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:14px; font-size:12.5px; color:var(--muted);}
-.meta-line span{display:inline-flex; align-items:center; gap:14px;}
-.meta-line span + span::before{content:"·"; color:var(--faint);}
+.meta-line{display:flex; flex-wrap:wrap; gap:6px 0; margin-top:14px; font-size:12.5px; color:var(--muted);}
+.meta-line span{display:inline-flex; align-items:center;}
+.meta-line span:not(:last-child)::after{content:"·"; color:var(--faint); margin:0 9px;}
 
 /* ---------- Tabs ---------- */
 .tabs{display:flex; gap:2px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; margin-bottom:22px;}
